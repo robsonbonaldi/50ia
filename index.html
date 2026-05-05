@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>50IA — Os 50 Imortais</title>
+
+<style>
+:root {
+  --offwhite: #f5f0e8;
+  --cream: #ede6d6;
+  --parchment: #e0d5c0;
+  --gold: #c9a84c;
+  --gold-light: #e2c16a;
+  --gold-dark: #a07830;
+  --gold-muted: #8a6820;
+  --black: #0e0c0a;
+  --charcoal: #1a1612;
+  --dark: #2a2218;
+  --mid: #4a3c28;
+  --warm: #6a5840;
+  --text-main: #1a1410;
+  --text-body: #2e2416;
+  --text-muted: #6a5840;
+  --border: #d4c4a0;
+  --border-light: #e8dcc8;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { background:var(--offwhite); color:var(--text-main); font-family:Garamond,'Times New Roman',Georgia,serif; min-height:100vh; overflow-x:hidden; }
+
+/* HEADER */
+.site-header { background:var(--black); border-bottom:2px solid var(--gold); padding:0 40px; position:sticky; top:0; z-index:100; display:flex; align-items:center; justify-content:space-between; height:64px; }
+.site-logo { font-family:'Palatino Linotype','Book Antiqua',Palatino,'Times New Roman',Times,serif; font-size:15px; font-weight:700; color:var(--gold); letter-spacing:0.2em; text-transform:uppercase; }
+.site-logo span { color:var(--offwhite); font-weight:400; }
+.header-nav { display:flex; gap:32px; align-items:center; }
+.header-nav a { font-family:'SF Mono','Fira Code',Consolas,'Courier New',monospace; font-size:11px; color:#8a7a6a; text-decoration:none; letter-spacing:0.15em; text-transform:uppercase; transition:color 0.2s; cursor:pointer; }
+.header-nav a:hover,.header-nav a.active { color:var(--gold); }
+
+/* HERO */
+.hero { background:var(--black); position:relative; text-align:center; padding:80px 24px 72px; overflow:hidden; }
+.hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 80% 60% at 50% 100%,rgba(201,168,76,0.12) 0%,transparent 70%); pointer-events:none; }
+.hero-ornament { font-family:'Palatino Linotype','Book Antiqua',Palatino,'Times New Roman',Times,serif; font-size:11px; letter-spacing:0.4em; color:var(--gold-muted); text-transform:uppercase; margin-bottom:24px; display:flex; align-items:center; justify-content:center; gap:16px; }
+.hero-ornament::before,.hero-ornament::after { content:''; width:40px; height:1px; background:var(--gold-muted); }
+.hero h1 { font-family:'Palatino Linotype','Book Antiqua',Palatino,'Times New Roman',Times,serif; font-size:clamp(36px,6vw,72px); font-weight:900; color:var(--offwhite); letter-spacing:0.06em; line-height:1.05; margin-bottom:8px; }
+.hero h1 em { color:var(--gold); font-style:normal; }
+.hero-sub { font-family:Garamond,'Times New Roman',Georgia,serif; font-size:18px; color:#8a7a6a; font-style:italic; margin-bottom:40px; }
+.hero-stats { display:flex; justify-content:center; gap:48px; flex-wrap:wrap; }
+.hero-stat-num { font-family:'Palatino Linotype','Book Antiqua',Palatino,'Times New Roman',Times,serif; font-size:28px; color:var(--gold); font-weight:700; display:block; }
+.hero-stat-label { font-family:'SF Mono','Fira Code',Consolas,'Courier New',monospace; font-size:10px; color:#5a4a3a; letter-spacing:0.2em; text-transform:uppercase; }
+
+/* VIEWS */
+.view { display:none; }
+.view.active { display:block; }
+
+/* SEARCH */
+.search-bar { background:var(--cream); border-bottom:1px solid var(--border); padding:16px 48px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+.search-input { flex:1; min-width:200px; padding:10px 16px; font-family:Garamond,'Times New Roman',Georgia,serif; font-size:16px; color:var(--text-main); background:var(--offwhite); border:1px solid var(--border); border-radius:2px; outline:none; }
+.search-input:focus { border-color:var(--gold); }
+.search-input::placeholder { color:var(--text-muted); font-style:italic; }
+
+/* SECTION HEADER */
+.section-header { background:var(--cream); border-bottom:1px solid var(--border); padding:28px 48px; display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:16px; }
+.section-title { font-family:'SF Mono','Fira Code',Consolas,'Courier New',monospace; font-size:10px; letter-spacing:0.3em; color:var(--gold-muted); text-transform:uppercase; margin-bottom:6px; }
+.section-desc { font-size:20px; color:var(--text-main); font-style:italic; }
+.filter-row { display:flex; gap:8px; flex-wrap:wrap; }
+.filter-btn { font-family:'SF Mono','Fira Code',Consolas,'Courier New',monospace; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; padding:6px 14px; border:1px solid var(--border); background:transparent; color:var(--text-muted); cursor:pointer; transition:all 0.2s; border-radius:2px; }
+.filter-btn:hover,.filter-btn.active { background:var(--gold); border-color:var(--gold); color:var(--black); }
+
+/* GRID */
+.thinkers-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:0; border-left:1px solid var(--border-light); border-top:1px solid var(--border-light); }
+.thinker-card { background:var(--offwhite); border-right:1px solid var(--border-light); border-bottom:1px solid var(--border-light); padding:28px 32px; cursor:pointer; transition:background 0.2s; position:relative; overflow:hidden; }
+.thinker-card::before { content:''; position:absolute; top:0; left:0; width:3px; height:0; background:var(--gold); transition:height 0.3s; }
+.thinker-card:hover { background:var(--cream); }
+.thinker-card:hover::before { height:100%; }
+.card-era { font-family:'SF Mono','Fira Code',Consolas,'Courier New',monospace; font-size:10px; letter-spacing:0.18em; color:var(--gold-muted); text-transform:uppercase; margin-bottom:10px; }
+.card-name { font-family:'Palatino Linotype','Book Antiqua',Palatino,'Times New Roman',Times,serif; font-size:21px; font-weight:700; color:var(--text-main); margin-bottom:4px; line-height:1.2; }
+.card-role { font-size:13px; color:var(--text-muted); font-style:italic; margin-bottom:14px; }
+.card-tags { display:flex; gap:5px; flex-wrap:wrap; margin-bottom:14px; }
+.card-tag { font-family:'SF Mono','Fira Code',Consolas,'Courier New',monospace; font-size:9px; letter-spacing:0.08em; text-transform:uppercase; padding:3px 7px; background:var(--parchment); color:var(--mid); border-radius:2px; }
+.card-quote { font-size:15px; color:var(--text-body); font-style:italic; line-height:1.55; border-left:2px solid var(--gold); padding-left:12px; margin-bottom:18px; }
+.card-footer { display:flex; justify-content:space-between; align-items:center; }
+.card-dates { font-family:'SF Mono','Fira Code',Consolas,'Courier New',monospace; font-size:10px; color:var(--text-muted); }
+.card-btn { font-family:'SF Mono','Fira Code',Consolas,'Courier New',monospace; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); background:none; border:1px solid var(--gold); padding:6px 14px; cursor:pointer; transition:all 0.2s; border-radius:2px; }
+.card-btn:hover { background:var(--gold); color:var(--black); }
+.no-results { padding:60px; text-align:center; font-size:20px; color:var(--text-muted); font-style:italic; grid-column:1/-1; }
+
+/* TIMELINE */
+.timeline-container { max-width:900px; margin:0 auto; padding:48px 32px; }
+.timeline-wrap { position:relative; padding-left:48px; }
+.timeline-wrap::before { content:''; position:absolute; left:16px; top:0; bottom:0; width:2px; background:linear-gradient(to bottom,var(--gold) 0%,var(--border) 100%); }
+.timeline-item { position:relative; margin-bottom:36px; cursor:pointer; transition:transform 0.2s; }
+.timeline-item:hover { transform:translateX(4px); }
+.timeline-dot { position:absolute; left:-40px; top:8px; width:14px; height:14px; background:var(--gold); border-radius:50%; border:3px solid var(--offwhite); box-shadow:0 0 0 2px var(--gold); z-index:1; }
+.timeline-year { font-family:'SF Mono','Fira Code',Consolas,'Courier New',monospace; font-size:11px; color:var(--gold-muted); letter-spacing:0.15em; margin-bottom:4px; }
+.timeline-name { font-family:'Palatino Linotype','Book Antiqua',Palatino,'Times New Roman',Times,serif; font-size:20px; font-weight:700; color:var(--text-main); margin-bottom:3px; }
+.timeline-sub { font-size:14px; color:var(--text-muted); font-style:italic; margin-bottom:10px; }
+.timeline-card { background:var(--cream); border:1px solid var(--border-light); border-left:3px solid var(--gold); padding:18px 22px; border-radius:2px; }
+.timeline-quote { font-size:16px; font-style:italic; color:var(--text-body); line-height:1.6; }
+.timeline-meta { display:flex; gap:24px; margin-top:10px; flex-wrap:wrap; }
+.timeline-meta-item { font-family:'SF Mono','Fira Code',Consolas,'Courier New',monospace; font-size:10px; color:var(--text-muted); }
+.timeline-meta-item strong { color:var(--gold-dark); }
+
+/* COMPARE */
+.compare-container { max-width:1100px; margin:0 auto; padding:48px 32px; }
+.compare-selectors { display:grid; grid-template-columns:1fr auto 1fr; gap:24px; align-items:center; margin-bottom:28px; }
+.compare-select { width:100%; padding:13px 16px; font-family:'Palatino Linotype','Book Antiqua',Palatino,'Times New Roman',Times,serif; font-size:15px; color:var(--text-main); background:var(--cream); border:1px solid var(--border); border-radius:2px; cursor:pointer; appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c9a84c' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 16px center; }
+.vs-badge { font-family:'Palatino Linotype','Book Antiqua',Palatino,'Times New Roman',Times,serif; font-size:24px; font-weight:900; color:var(--gold); text-align:center; }
+.compare-btn { display:block; width:200px; margin:0 auto 40px; padding:14px; font-family:'Palatino Linotype','Book Antiqua',Palatino,'Times New Roman',Times,serif; font-size:13px; letter-spacing:0.2em; text-transform:uppercase; color:var(--black); background:var(--gold); border:none; cursor:pointer; transition:background 0.2s; border-radius:2px; }
+.compare-btn:hover { background:var(--gold-light); }
+.compare-grid { display:none; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--border); border-radius:2px; overflow:hidden; }
+.compare-grid.active { display:grid; }
+.compare-col { padding:32px; background:var(--offwhite); }
+.compare-col:first-child { border-right:2px solid var(--gold); }
+.compare-col-name { font-family:'Palatino Linotype','Book Antiqua',Palatino,'Times New Roman',Times,serif; font-size:24px; font-weight:700; color:var(--text-main); margin-bottom:4px; }
+.compare-col-era { font-family:'SF Mono','Fira Code',Consolas,'Courier New',monospace; font-size:11px; color:var(--gold-muted); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:20px; }
+.compare-row { border-top:1px solid var(--border-light); padding:14px 0; }
+.compare-row-label { font-family:'SF Mono','Fira Code',Consolas,'Courier New',monospace; font-size:10px; color:var(--gold-muted); letter-spacing:0.2em; text-transform:uppercase; margin-bottom:5px; }
+.compare-row-val { font-size:15px; color:var(--text-body); line-height:1.6; }
+
+/* MODAL */
+.modal-overlay { display:none; position:fixed; inset:0; background:rgba(10,8,6,0.88); z-index:200; overflow-y:auto; padding:32px 16px; }
+.modal-overlay.active { display:block; }
+.modal { max-width:840px; margin:0 auto; background:var(--offwhite); border:1px solid var(--border); border-top:4px solid var(--gold); border-radius:2px; overflow:hidden; animation:modalIn 0.25s ease; }
+@keyframes modalIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+.modal-header { background:var(--black); padding:40px 48px 36px; position:relative; }
+.modal-close { position:absolute; top:20px; right:24px; background:none; border:1px solid #3a3228; color:#6a5840; font-size:18px; width:36px; height:36px; cursor:pointer; border-radius:2px; display:flex; align-items:center; justify-content:center; transition:all 0.2s; }
+.modal-close:hover { border-color:var(--gold); color:var(--gold); }
+.modal-era { font-family:'SF Mono','Fira Code',Consolas,'Courier New',monospace; font-size:10px; letter-spacing:0.3em; color:var(--gold-muted); text-transform:uppercase; margin-bottom:10px; }
+.modal-name { font-family:'Palatino Linotype','Book Antiqua',Palatino,'Times New Roman',Times,serif; font-size:38px; font-weight:900; color:var(--offwhite); line-height:1.1; margin-bottom:6px; }
+.modal-role { font-size:17px; color:#8a7a6a; font-style:italic; margin-bottom:24px; }
+.modal-tags { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px; }
+.modal-tag { font-family:'SF Mono','Fira Code',Consolas,'Courier New',monospace; font-size:9px; letter-spacing:0.12em; text-transform:uppercase; padding:4px 10px; background:rgba(201,168,76,0.15); color:var(--gold); border:1px solid rgba(201,168,76,0.3); border-radius:2px; }
+.modal-vitals { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:#2a2218; border:1px solid #2a2218; border-radius:2px; }
+.modal-vital { background:#13100c; padding:13px 14px; text-align:center; }
+.modal-vital-val { font-family:'Palatino Linotype','Book Antiqua',Palatino,'Times New Roman',Times,serif; font-size:15px; color:var(--gold); font-weight:600; display:block; margin-bottom:3px; }
+.modal-vital-key { font-family:'SF Mono','Fira Code',Consolas,'Courier New',monospace; font-size:9px; color:#4a3c2a; letter-spacing:0.12em; text-transform:uppercase; }
+.modal-body { padding:40px 48px; }
+.modal-section { margin-bottom:30px; }
+.modal-section-title { font-family:'SF Mono','Fira Code',Consolas,'Courier New',monospace; font-size:10px; letter-spacing:0.3em; color:var(--gold-muted); text-transform:uppercase; margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid var(--border-light); display:flex; align-items:center; gap:10px; }
+.modal-section-title::before { content:''; width:16px; height:1px; background:var(--gold); }
+.modal-text { font-size:17px; color:var(--text-body); line-height:1.75; }
+.modal-quote-box { background:var(--cream); border-left:3px solid var(--gold); padding:18px 22px; margin:12px 0; border-radius:0 2px 2px 0; }
+.modal-quote-text { font-size:18px; font-style:italic; color:var(--text-main); line-height:1.6; margin-bottom:6px; }
+.modal-quote-attr { font-family:'SF Mono','Fira Code',Consolas,'Courier New',monospace; font-size:10px; color:var(--gold-muted); letter-spacing:0.12em; }
+.modal-words { display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; }
+.modal-word { font-family:'Palatino Linotype','Book Antiqua',Palatino,'Times New Roman',Times,serif; font-size:13px; font-weight:600; color:var(--black); background:var(--gold); padding:6px 16px; border-radius:2px; letter-spacing:0.05em; }
+.modal-two-col { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.modal-info-box { background:var(--cream); border:1px solid var(--border-light); padding:16px 18px; border-radius:2px; }
+.modal-info-label { font-family:'SF Mono','Fira Code',Consolas,'Courier New',monospace; font-size:9px; letter-spacing:0.2em; color:var(--gold-muted); text-transform:uppercase; margin-bottom:5px; }
+.modal-info-val { font-size:15px; color:var(--text-body); line-height:1.5; }
+.modal-footer { background:var(--charcoal); padding:18px 48px; display:flex; justify-content:space-between; align-items:center; }
+.modal-footer-quote { font-size:14px; color:#4a3c2a; font-style:italic; max-width:60%; }
+.modal-nav-btn { font-family:'SF Mono','Fira Code',Consolas,'Courier New',monospace; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); background:none; border:1px solid #3a3228; padding:8px 16px; cursor:pointer; transition:all 0.2s; border-radius:2px; }
+.modal-nav-btn:hover { border-color:var(--gold); background:rgba(201,168,76,0.1); }
+
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-track { background:var(--cream); }
+::-webkit-scrollbar-thumb { background:var(--gold-muted); border-radius:3px; }
+
+@media(max-width:700px){
+  .site-header{padding:0 16px}
+  .header-nav{gap:14px}
+  .search-bar{padding:12px 20px}
+  .section-header{padding:20px 20px}
+  .modal-vitals{grid-template-columns:repeat(2,1fr)}
+  .modal-two-col{grid-template-columns:1fr}
+  .modal-body{padding:24px 20px}
+  .modal-header{padding:28px 20px 24px}
+  .modal-name{font-size:26px}
+  .compare-selectors{grid-template-columns:1fr}
+  .compare-grid{grid-template-columns:1fr}
+  .compare-col:first-child{border-right:none;border-bottom:2px solid var(--gold)}
+  .thinkers-grid{grid-template-columns:1fr}
+  .modal-footer{flex-direction:column;gap:12px}
+}
+<style>
+/* ── FONT STACK OFFLINE-SAFE ─────────────────────────── */
+/* Cinzel → serif clássico com versaletes */
+@import url('data:text/css,');
+
+/* Fallback stacks que simulam cada fonte */
+:root {
+  --font-cinzel:    'Palatino Linotype', 'Book Antiqua', Palatino, 'Times New Roman', Times, serif;
+  --font-garamond:  'EB Garamond', Garamond, 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+  --font-mono:      'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', Consolas, 'Courier New', monospace;
+}
+
+/* Forçar aplicação das variáveis em todo o CSS que usa font-family hard-coded */
+.site-logo, .hero-ornament, .hero h1, .section-title, .filter-btn,
+.card-era, .card-tags .card-tag, .card-dates, .card-btn,
+.modal-era, .modal-name, .modal-vital-val, .modal-vital-key,
+.modal-section-title, .modal-quote-attr, .modal-word,
+.modal-info-label, .modal-tag, .modal-nav-btn, .modal-footer-quote,
+.timeline-year, .timeline-name, .hero-stat-num,
+.hero-stat-label, .compare-col-name, .compare-col-era,
+.compare-row-label, .compare-select, .compare-btn,
+.search-input, .vs-badge, .card-name
+{ font-family: var(--font-cinzel); }
+
+.hero-sub, .section-desc, .card-role, .card-quote,
+.modal-role, .modal-text, .modal-quote-text, .modal-info-val,
+.compare-row-val, .timeline-sub, .timeline-quote, body
+{ font-family: var(--font-garamond); }
+
+.header-nav a, .filter-btn, .card-era, .card-tag,
+.card-dates, .card-btn, .modal-era, .modal-vital-key,
+.modal-section-title, .modal-quote-attr, .modal-tag,
+.modal-nav-btn, .modal-info-label, .timeline-year,
+.hero-stat-label, .compare-col-era, .compare-row-label, .search-input
+{ font-family: var(--font-mono); }
+</style>
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-logo">50IA <span>— Os 50 Imortais</span></div>
+  <nav class="header-nav">
+    <a onclick="showView('grid')" id="nav-grid" class="active">Pensadores</a>
+    <a onclick="showView('timeline')" id="nav-timeline">Linha do Tempo</a>
+    <a onclick="showView('compare')" id="nav-compare">Comparar</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-ornament">Os 50 Imortais</div>
+  <h1><em>50IA</em> — As Mentes<br>que Moldaram o Mundo</h1>
+  <p class="hero-sub">O essencial de cada gênio que mudou a história — sem ter que ler por horas.</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="hero-stat-num" id="count-total">0</span>
+      <span class="hero-stat-label">Pensadores</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">2.600</span>
+      <span class="hero-stat-label">Anos de história</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">∞</span>
+      <span class="hero-stat-label">Releituras</span>
+    </div>
+  </div>
+</section>
+
+<!-- GRID VIEW -->
+<div id="view-grid" class="view active">
+  <div class="search-bar">
+    <input class="search-input" id="search-input" type="text" placeholder="Buscar pensador, época, tema..." oninput="onSearch()">
+  </div>
+  <div class="section-header">
+    <div>
+      <div class="section-title">Enciclopédia</div>
+      <div class="section-desc">Clique em qualquer pensador para o perfil completo</div>
+    </div>
+    <div class="filter-row">
+      <button class="filter-btn active" onclick="filterCards('all',this)">Todos</button>
+      <button class="filter-btn" onclick="filterCards('filosofia',this)">Filosofia</button>
+      <button class="filter-btn" onclick="filterCards('estoicismo',this)">Estoicismo</button>
+      <button class="filter-btn" onclick="filterCards('politica',this)">Política</button>
+      <button class="filter-btn" onclick="filterCards('militar',this)">Militar</button>
+      <button class="filter-btn" onclick="filterCards('ciencia',this)">Ciência</button>
+      <button class="filter-btn" onclick="filterCards('espiritualidade',this)">Espiritualidade</button>
+      <button class="filter-btn" onclick="filterCards('negocios',this)">Negócios</button>
+      <button class="filter-btn" onclick="filterCards('moderno',this)">Moderno</button>
+    </div>
+  </div>
+  <div class="thinkers-grid" id="thinkers-grid"></div>
+</div>
+
+<!-- TIMELINE VIEW -->
+<div id="view-timeline" class="view">
+  <div class="section-header">
+    <div>
+      <div class="section-title">Linha do Tempo</div>
+      <div class="section-desc">Da pré-história do pensamento ao século XXI</div>
+    </div>
+  </div>
+  <div class="timeline-container">
+    <div class="timeline-wrap" id="timeline-wrap"></div>
+  </div>
+</div>
+
+<!-- COMPARE VIEW -->
+<div id="view-compare" class="view">
+  <div class="section-header">
+    <div>
+      <div class="section-title">Modo Comparação</div>
+      <div class="section-desc">Dois pensadores lado a lado — ideias, legado, riqueza e sabedoria</div>
+    </div>
+  </div>
+  <div class="compare-container">
+    <div class="compare-selectors">
+      <select class="compare-select" id="compare-a"><option value="">— Selecione o primeiro —</option></select>
+      <div class="vs-badge">VS</div>
+      <select class="compare-select" id="compare-b"><option value="">— Selecione o segundo —</option></select>
+    </div>
+    <button class="compare-btn" onclick="runCompare()">Comparar Agora</button>
+    <div class="compare-grid" id="compare-grid"></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<script>
+// ============================================================
+// DATA — TODOS OS PENSADORES
+// ============================================================
+const thinkers = [
+
+// ── GRECIA PRE-SOCRATICA ─────────────────────────────────
+{
+  id:'tales', name:'Tales de Mileto', role:'O Primeiro Filósofo do Ocidente',
+  era:'Grécia Pré-Socrática', born:'624 a.C.', died:'546 a.C.', age:78,
+  country:'Grécia — Mileto (atual Turquia)', timeline_year:-624,
+  parents:'Exâmio e Cleobulina — família fenícia ou grega nobre',
+  death:'Morreu assistindo a uma competição atlética. Provavelmente de calor e exaustão. Morreu como viveu: observando.',
+  tags:['filosofia','ciencia','matematica'], cats:['filosofia','ciencia'],
+  wealth:'★★★★☆ — Provou que o sábio pode enriquecer quando quer. Monopolizou prensas de azeite numa safra prevista com antecedência.',
+  wisdom:'★★★★★ — O ponto zero. Sem Tales, nenhum dos outros existiria.',
+  mainWork:'Não deixou textos. Conhecido pela previsão do eclipse solar de 585 a.C. e pela tese da água como elemento primordial.',
+  legacy:'Primeiro a buscar explicação racional para os fenômenos naturais, sem recorrer a deuses. Pai da filosofia, da geometria e da ciência ocidental.',
+  quote:'Conhece-te a ti mesmo.',
+  quote2:'A coisa mais difícil na vida é conhecer a si mesmo.',
+  words:['Origem','Razão','Previsão'],
+  summary:'Antes de Tales, tudo era explicado por mitos e deuses. Ele foi o primeiro a dizer: "há uma causa racional para o que acontece." Propôs que a água era o elemento fundamental de tudo — errado como resposta, mas revolucionário como método. Previu um eclipse solar com anos de antecedência. Para provar que sábio pode enriquecer quando quer, monopolizou prensas de azeitona. Enriqueceu e devolveu o negócio — o ponto era a demonstração.',
+  family:'Fontes divergem: alguns dizem que nunca se casou por escolha, outros que foi casado. Sem filhos confirmados.',
+  context:'Nasceu em Mileto, importante cidade comercial na costa jônica. Viajou ao Egito (geometria) e à Babilônia (astronomia).'
+},
+
+
+// ── GRECIA CLASSICA ──────────────────────────────────────
+{
+  id:'socrates', name:'Sócrates', role:'O Pai da Filosofia Ocidental',
+  era:'Grécia Clássica', born:'470 a.C.', died:'399 a.C.', age:71,
+  country:'Grécia — Atenas', timeline_year:-470,
+  parents:'Sofronisco (escultor) e Fenarete (parteira)',
+  death:'Condenado à morte por "corromper a juventude". Bebeu cicuta sem drama, recusando a fuga oferecida pelos amigos. Morreu ensinando.',
+  tags:['filosofia','etica'], cats:['filosofia'],
+  wealth:'★☆☆☆☆ — Vivia na pobreza por escolha. Não tinha propriedades.',
+  wisdom:'★★★★★ — O mais sábio por reconhecer a própria ignorância.',
+  mainWork:'Não escreveu nada. Toda sua filosofia chegou através dos diálogos de Platão.',
+  legacy:'Inventou o método socrático — a arte de questionar até encontrar a verdade. Base de toda filosofia ocidental e do método científico.',
+  quote:'Só sei que nada sei.',
+  quote2:'Uma vida sem exame não vale a pena ser vivida.',
+  words:['Questionar','Examinar','Coragem'],
+  summary:'Andava descalço pelas ruas de Atenas fazendo perguntas que destruíam as certezas das pessoas. Não cobrava nada. Não escrevia nada. Acreditava que o conhecimento verdadeiro vem do diálogo e da dúvida. Foi condenado à morte por "corromper a juventude" e "introduzir novos deuses". Na verdade, era perigoso porque fazia as pessoas pensar por conta própria.',
+  family:'Casado com Xantipa, com quem teve três filhos. Xantipa ficou famosa na história por ser difícil de conviver — possivelmente porque o marido não trabalhava e passava o dia filosofando.',
+  context:'Nasceu em Atenas, filho de escultor e parteira. Serviu como soldado com distinção nas guerras do Peloponeso antes de se dedicar à filosofia.'
+},
+
+{
+  id:'platao', name:'Platão', role:'Fundador da Primeira Universidade do Mundo',
+  era:'Grécia Clássica', born:'428 a.C.', died:'348 a.C.', age:80,
+  country:'Grécia — Atenas', timeline_year:-428,
+  parents:'Ariston (nobre ateniense) e Perictione (família aristocrática ligada a Sólon)',
+  death:'Morreu dormindo durante uma festa de casamento aos 80 anos. Uma das mortes mais serenas da lista.',
+  tags:['filosofia','politica','educacao'], cats:['filosofia','politica'],
+  wealth:'★★★☆☆ — Terras e propriedades consideráveis. A Academia era financiada por doadores nobres.',
+  wisdom:'★★★★☆ — Visão profunda, mas construiu sistemas que Aristóteles depois desmontou.',
+  mainWork:'A República — o projeto de uma cidade ideal governada por filósofos-reis.',
+  legacy:'Criou a Academia, primeira instituição de ensino superior do mundo. Preservou Sócrates para a posteridade. Toda filosofia ocidental é, segundo Whitehead, "notas de rodapé a Platão".',
+  quote:'O preço da apatia é ser governado por homens maus.',
+  quote2:'O conhecimento é a única coisa que ninguém pode tirar de você.',
+  words:['Forma','Ideal','Ordem'],
+  summary:'Discípulo de Sócrates, ficou arrasado com a morte do mestre e canalizou essa dor em décadas de escrita. Criou a Teoria das Formas — a ideia de que o mundo real é apenas uma sombra de um mundo ideal de conceitos puros. Fundou a Academia em 387 a.C., onde ensinou por 40 anos. Foi brevemente escravo — comprado e libertado por um amigo rico.',
+  family:'Nunca se casou. Sem filhos conhecidos. Dedicou a vida inteira ao pensamento e ao ensino.',
+  context:'Nasceu numa família aristocrática de Atenas. Seu nome real era Arístocles — "Platão" era apelido que significava "ombros largos".'
+},
+
+{
+  id:'aristoteles', name:'Aristóteles', role:'O Maior Sistematizador da História',
+  era:'Grécia Clássica', born:'384 a.C.', died:'322 a.C.', age:62,
+  country:'Macedônia / Grécia — Estagira → Atenas', timeline_year:-384,
+  parents:'Nicômaco (médico do rei da Macedônia) e Fástis',
+  death:'Doença estomacal. Exilado de Atenas após a morte de Alexandre, fugiu para a Eubeia e morreu meses depois.',
+  tags:['filosofia','ciencia','politica','etica'], cats:['filosofia','politica','ciencia'],
+  wealth:'★★★★☆ — O mais rico dos filósofos gregos. Recebia financiamento direto de Alexandre, o Grande.',
+  wisdom:'★★★★★ — Em volume e profundidade, o mais vasto. Seria o líder do grupo.',
+  mainWork:'Ética a Nicômaco — o tratado sobre virtude e a vida boa ainda lido nas universidades.',
+  legacy:'Catalogou biologia, física, lógica, política, ética, poética. Inventou a lógica formal. Tutoreou Alexandre, o Grande. Dominou o pensamento ocidental por 1.500 anos.',
+  quote:'Somos o que repetidamente fazemos. A excelência não é um ato, mas um hábito.',
+  quote2:'O homem é por natureza um animal político.',
+  words:['Virtude','Hábito','Equilíbrio'],
+  summary:'Entrou na Academia de Platão aos 17 anos e ficou por 20. Ao morrer Platão, foi preterido na liderança e saiu. Passou três anos estudando biologia em Lesbos — dissecando animais com curiosidade científica séculos à frente do seu tempo. Foi chamado para tutelar Alexandre da Macedônia, que tinha 13 anos. Dez anos depois, Alexandre conquistou o mundo conhecido.',
+  family:'Casado com Pítias (filha adotiva de seu tutor), com quem teve uma filha. Após a morte de Pítias, viveu com Herpílis, com quem teve um filho: Nicômaco — em homenagem ao qual escreveu sua obra mais famosa.',
+  context:'Nasceu em Estagira, colônia grega na Macedônia. Filho de médico da corte real. Ficou órfão jovem e foi criado por um tutor.'
+},
+
+
+// ── ROMA ────────────────────────────────────────────────
+{
+  id:'cato', name:'Catão', role:'O Homem Mais Incorruptível de Roma',
+  era:'República Romana', born:'234 a.C.', died:'149 a.C.', age:85,
+  country:'Roma — Túsculo, Lácio', timeline_year:-234,
+  parents:'Família plebeia de Túsculo',
+  death:'Morreu de velhice aos 85 anos, ativo até o fim. Morte natural e digna.',
+  tags:['politica','estoicismo'], cats:['politica','estoicismo'],
+  wealth:'★★★☆☆ — Terras e propriedades, mas recusou sistematicamente enriquecer por meios políticos.',
+  wisdom:'★★★★☆ — Sabedoria prática e moral. Não era filósofo — era um homem que vivia o que pregava.',
+  mainWork:'De Agri Cultura — o texto em prosa latina mais antigo que existe completo.',
+  legacy:'Símbolo da virtude romana antiga. Opôs-se à corrupção e ao luxo. Modelo de integridade para toda a República.',
+  quote:'Tome posse de si mesmo e você terá o suficiente.',
+  quote2:'Suporta o que não podes evitar, e evita o que não podes suportar.',
+  words:['Disciplina','Integridade','Roma'],
+  summary:'Agricultor, guerreiro, advogado, político, escritor. O homem que fez tudo. Lutou nas guerras púnicas, governou províncias, combateu a corrupção no Senado. Era profundamente anti-grego — ironicamente, ficou famoso em parte por debater com os pensadores que desprezava. Famoso por terminar todos os seus discursos com "Cartago deve ser destruída" — independente do tema.',
+  family:'Casado duas vezes. Após a morte da primeira esposa, casou-se com uma mulher muito mais jovem aos 80 anos. Teve filhos de ambos os casamentos.',
+  context:'Nasceu numa família plebeia de Túsculo, próxima a Roma. Cresceu trabalhando a terra — algo que nunca deixou de valorizar mesmo após se tornar senador.'
+},
+
+
+{
+  id:'cesar', name:'Júlio César', role:'O General que Se Tornou Ditador Eterno',
+  era:'República Romana', born:'100 a.C.', died:'44 a.C.', age:55,
+  country:'Roma', timeline_year:-100,
+  parents:'Gaio Júlio César (pretor) e Aurélia Cota',
+  death:'Assassinado no Senado Romano por 23 facadas em 15 de março de 44 a.C. — os Idos de Março. Diz-se que ao ver Bruto entre os assassinos disse: "Tu quoque, Brute?"',
+  tags:['militar','politica'], cats:['militar','politica'],
+  wealth:'★★★★★ — Enormemente rico. Financiou campanhas militares e políticas com seu próprio patrimônio.',
+  wisdom:'★★★★☆ — Gênio estratégico e político. Também escritor brilhante.',
+  mainWork:'De Bello Gallico (A Guerra da Gália) — relato em terceira pessoa das suas próprias conquistas. Um dos textos latinos mais estudados até hoje.',
+  legacy:'Transformou Roma de república em império — mesmo sem proclamar formalmente o Império, que viria com Augusto. Seu nome virou título: Kaiser, Czar.',
+  quote:'Vim, vi, venci.',
+  quote2:'Prefiro ser o primeiro numa aldeia do que o segundo em Roma.',
+  words:['Audácia','Conquista','Poder'],
+  summary:'Político, general, escritor e ditador. Conquistou a Gália (atual França), cruzou o Rubicão desafiando o Senado, venceu a guerra civil, tornou-se ditador perpétuo e foi assassinado 15 meses depois. Em menos de 55 anos viveu o suficiente para mudar o curso da história ocidental para sempre. Teve um caso famoso com Cleópatra — com quem teve um filho, Cesárion.',
+  family:'Casado três vezes. Um caso famoso com Cleópatra. Sem filho legítimo — adotou Otávio (futuro Augusto).',
+  context:'Nasceu em Roma numa família patrícia de prestígio mas sem grande riqueza. Ganhou tudo por ambição e talento militar.'
+},
+
+{
+  id:'marcoaurelio', name:'Marco Aurélio', role:'O Imperador-Filósofo',
+  era:'Roma Imperial', born:'121 d.C.', died:'180 d.C.', age:58,
+  country:'Roma', timeline_year:121,
+  parents:'Marco Ânio Vero III (pretor) e Domícia Calvila. Criado pelo avô após morte do pai.',
+  death:'Morreu provavelmente de doença (possivelmente peste) numa campanha militar no Danúbio. Morreu com as botas postas.',
+  tags:['estoicismo','filosofia','militar','politica'], cats:['estoicismo','filosofia','politica','militar'],
+  wealth:'★★★★★ — Imperador de Roma. A riqueza mais absoluta possível.',
+  wisdom:'★★★★★ — O exemplo mais raro: o homem mais poderoso do mundo que usou o poder com sabedoria e humildade.',
+  mainWork:'Meditações — um diário pessoal nunca escrito para ser publicado. É a obra de autoajuda mais antiga e ainda a melhor.',
+  legacy:'Prova de que um homem pode ter poder absoluto e manter a integridade. Último dos "Cinco Bons Imperadores". As Meditações são lidas por líderes, atletas e CEOs até hoje.',
+  quote:'Você tem poder sobre sua mente, não sobre os eventos externos. Perceba isso e encontrará a força.',
+  quote2:'Perde tempo quem não faz o que tem que ser feito agora.',
+  words:['Dever','Presença','Autocontrole'],
+  summary:'Foi imperador de Roma de 161 a 180 d.C. — período considerado o apogeu do Império. Governava de dia, escrevia filosofia à noite. As Meditações eram um diário privado — notas para si mesmo sobre como ser melhor, como suportar a dor, como não perder a compostura. Nunca foram escritas para o público. São o monólogo mais honesto de um homem poderoso que a história registrou.',
+  family:'Casado com Faustina II, com quem teve 13 filhos — dos quais apenas 6 sobreviveram. Seu filho Cômodo, a quem amava, se tornaria um dos piores imperadores da história.',
+  context:'Nasceu em Roma numa família espanhola de prestígio. Foi adotado pelo imperador Antonino Pio e preparado para o poder desde jovem.'
+},
+
+{
+  id:'seneca', name:'Sêneca', role:'O Estoico que Viveu Suas Contradições',
+  era:'Roma Imperial', born:'4 a.C.', died:'65 d.C.', age:69,
+  country:'Roma — nasceu em Córdoba, Hispânia (atual Espanha)', timeline_year:-4,
+  parents:'Sêneca, o Velho (escritor e retórico) e Hévia',
+  death:'Nero, seu ex-pupilo, ordenou sua execução. Sêneca abriu os próprios pulsos com serenidade total, ditando cartas filosóficas até o fim. Morreu ensinando.',
+  tags:['estoicismo','filosofia','politica'], cats:['estoicismo','filosofia'],
+  wealth:'★★★★★ — O mais rico da lista. Fortuna equivalente a bilhões de dólares hoje.',
+  wisdom:'★★★★☆ — O mais honesto: sabia que era contraditório e admitia isso abertamente.',
+  mainWork:'Cartas a Lucílio — 124 cartas sobre como viver, morrer e não desperdiçar o tempo.',
+  legacy:'O estoicismo mais acessível e humano. Suas cartas são lidas até hoje como guia prático de vida.',
+  quote:'Não é pobre quem tem pouco, mas quem deseja mais.',
+  quote2:'Enquanto adiamos, a vida passa.',
+  words:['Tempo','Morte','Agora'],
+  summary:'Filósofo, escritor, advogado e político romano. Conselheiro do imperador Nero por anos. O paradoxo de Sêneca: pregava o desapego das riquezas enquanto acumulava uma das maiores fortunas de Roma. Ele mesmo reconhecia isso — e argumentava que o importante é não ser escravo do dinheiro. Exilado, condenado, perdoado, recondenado. Morreu com a dignidade que escreveu por décadas.',
+  family:'Casado com Paulina, que tentou morrer junto quando Nero ordenou a execução. Os soldados a impediram. Tinha um filho.',
+  context:'Nasceu em Córdoba, na Hispânia romana (atual Espanha). Sofreu de doenças respiratórias graves a vida toda — o que intensificou sua obsessão com a mortalidade.'
+},
+
+{
+  id:'epicteto', name:'Epicteto', role:'O Escravo que Ensinou a Liberdade',
+  era:'Roma Imperial', born:'50 d.C.', died:'135 d.C.', age:85,
+  country:'Roma — nasceu em Hierápolis (atual Turquia)', timeline_year:50,
+  parents:'Pai desconhecido. Mãe escrava.',
+  death:'Morreu de velhice aos 85 anos, em Nicópolis, onde havia fundado sua escola.',
+  tags:['estoicismo','filosofia'], cats:['estoicismo','filosofia'],
+  wealth:'★☆☆☆☆ — Nasceu escravo, foi liberto, viveu com o mínimo por escolha.',
+  wisdom:'★★★★★ — A liberdade mais radical: a que vem de dentro. Nenhuma corrente pode prender quem não se apega.',
+  mainWork:'Encheiridion (Manual) — compilado pelo discípulo Arriano. O guia mais prático do estoicismo.',
+  legacy:'Influenciou Marco Aurélio profundamente. O Encheiridion foi o livro de cabeceira de líderes militares e políticos por séculos.',
+  quote:'Não busques que as coisas aconteçam como tu queres, mas deseja que aconteçam como acontecem.',
+  quote2:'Temos dois ouvidos e uma boca para ouvir o dobro do que falamos.',
+  words:['Controle','Aceitação','Interior'],
+  summary:'Nasceu escravo. Seu dono, Epáfrodito, quebrou sua perna deliberadamente para demonstrar que tinha poder sobre ele. Epicteto teria respondido: "Eu disse que você quebraria a minha perna, e você quebrou." Depois de liberto, tornou-se um dos maiores professores de filosofia de Roma. Ensinava que a única liberdade real é a da mente — e que nenhum tirano pode tirá-la.',
+  family:'Sem registro de casamento em sua juventude. Na velhice, adotou um bebê abandonado e contratou uma mulher para ajudar a criá-lo.',
+  context:'Nasceu em Hierápolis, na Frígia (atual Turquia). Levado a Roma como escravo. Liberto pelo seu dono, estudou com o estoico Musônio Rufo.'
+},
+
+{
+  id:'plutarco', name:'Plutarco', role:'O Maior Biógrafo da Antiguidade',
+  era:'Grécia Romana', born:'46 d.C.', died:'120 d.C.', age:74,
+  country:'Grécia — Queroneia, Beócia', timeline_year:46,
+  parents:'Família grega culta e bem estabelecida de Queroneia',
+  death:'Morreu de velhice em Queroneia. Sacerdote em Delfos até o fim.',
+  tags:['filosofia','historia'], cats:['filosofia'],
+  wealth:'★★★☆☆ — Família abastada. Viajou extensivamente.',
+  wisdom:'★★★★☆ — O mais culto em extensão. Conhecia praticamente todos os outros desta lista.',
+  mainWork:'Vidas Paralelas — biografias comparadas dos maiores líderes gregos e romanos.',
+  legacy:'Preservou para a posteridade as histórias de Alexandre, César, Sócrates e dezenas de outros. Shakespeare leu Plutarco para escrever Júlio César e Marco Antônio.',
+  quote:'A mente não é um vaso a ser preenchido, mas uma chama a ser acesa.',
+  quote2:'O que faz uma grande vida não é o que acontece, mas como se responde ao que acontece.',
+  words:['Biografia','Caráter','Comparação'],
+  summary:'Filósofo, biógrafo, sacerdote e funcionário público grego sob o Império Romano. Viajou a Roma, deu conferências e fez amizades com senadores. Voltou para Queroneia — uma cidade pequena — e ficou. Escreveu Vidas Paralelas comparando um grego a um romano. A maior obra biográfica da história antiga.',
+  family:'Casado com Timóxena, com quem teve quatro filhos. A morte da única filha ainda criança gerou uma carta consolatória à esposa — um dos textos mais belos da antiguidade.',
+  context:'Nasceu em Queroneia, Beócia central. Estudou em Atenas. Passou períodos em Roma, mas escolheu a vida na sua pequena cidade natal.'
+},
+
+// ── ORIENTE ─────────────────────────────────────────────
+{
+  id:'confucio', name:'Confúcio', role:'O Grande Mestre do Oriente',
+  era:'China Antiga', born:'551 a.C.', died:'479 a.C.', age:72,
+  country:'China — Estado de Lu (atual Shandong)', timeline_year:-551,
+  parents:'Kong He (oficial militar) e Yan Zhengzai',
+  death:'Morreu de causas naturais aos 72 anos, rodeado por discípulos. Diz-se que ficou triste por nunca ter encontrado um governante que aplicasse seus ensinamentos.',
+  tags:['filosofia','espiritualidade','politica'], cats:['filosofia','espiritualidade'],
+  wealth:'★★☆☆☆ — Origem humilde. Serviu como funcionário, mas foi exilado. Viajou por anos com discípulos, dependendo da hospitalidade dos reis.',
+  wisdom:'★★★★★ — O pensador que moldou a civilização de 1,4 bilhão de pessoas por 2.500 anos.',
+  mainWork:'Os Analetos — compilação de seus ensinamentos feita pelos discípulos após sua morte.',
+  legacy:'O confucionismo moldou a China, o Japão, a Coreia e o Vietnã. Os conceitos de hierarquia respeitosa, educação, ritual e governo virtuoso ainda regem o Oriente.',
+  quote:'O homem superior pensa sempre na virtude; o homem inferior pensa no conforto.',
+  quote2:'Escolha um trabalho que você ame e não terá que trabalhar um único dia na sua vida.',
+  words:['Virtude','Ritual','Harmonia'],
+  summary:'Funcionário público que perdeu o cargo, viajou por 13 anos com discípulos tentando convencer reis a governar com virtude — e foi ignorado por todos eles. Voltou para casa aos 67 anos e se dedicou a ensinar e editar textos clássicos. Morreu sem saber que seus ensinamentos dominariam a maior civilização do mundo por dois milênios.',
+  family:'Casado com Qiguan. Teve um filho, Kong Li, e uma filha. Seu neto Zisi se tornou também um grande filósofo.',
+  context:'Nasceu em Qufu, no Estado de Lu. Pai morreu quando tinha três anos. Cresceu na pobreza com a mãe.'
+},
+
+{
+  id:'suntzu', name:'Sun Tzu', role:'O Estrategista que Nunca Perdeu uma Guerra',
+  era:'China Antiga — Período dos Reinos Combatentes', born:'544 a.C.', died:'496 a.C.', age:48,
+  country:'China — Estado de Qi ou Wu', timeline_year:-544,
+  parents:'Família de generais e estrategistas militares',
+  death:'Causa da morte desconhecida. Alguns historiadores questionam se foi uma pessoa real ou uma compilação de vários estrategistas.',
+  tags:['militar','filosofia','estrategia'], cats:['militar','filosofia'],
+  wealth:'★★★☆☆ — General e conselheiro real. Bem recompensado.',
+  wisdom:'★★★★★ — A Arte da Guerra é estudada em Harvard Business School, pelo Exército americano e por CEOs até hoje.',
+  mainWork:'A Arte da Guerra — o tratado militar mais curto e mais profundo já escrito. 13 capítulos. Menos de 7.000 caracteres chineses.',
+  legacy:'Influenciou Napoleão, Mao Zedong, o Exército dos EUA e o mundo corporativo. Qualquer livro moderno de estratégia de negócios é uma variação de Sun Tzu.',
+  quote:'Conhece teu inimigo e conhece a ti mesmo; em cem batalhas, nunca serás derrotado.',
+  quote2:'A suprema arte da guerra é subjugar o inimigo sem lutar.',
+  words:['Estratégia','Engano','Vitória'],
+  summary:'General e estrategista que serviu o rei Helü de Wu. A lenda conta que o rei testou Sun Tzu dando-lhe 180 concubinas para treinar como soldados — Sun Tzu as treinou, incluindo duas favoritas do rei que se recusaram a obedecer. Mandou executá-las na frente de todas as outras, que se tornaram soldados disciplinadas. O rei entendeu a mensagem. A Arte da Guerra foi escrita para ele.',
+  family:'Muito pouco é conhecido sobre sua vida pessoal.',
+  context:'Viveu durante o Período dos Reinos Combatentes na China, uma era de guerra constante entre estados rivais.'
+},
+
+{
+  id:'buda', name:'Buda (Sidarta Gautama)', role:'O Iluminado — Fundador do Budismo',
+  era:'Índia Antiga', born:'563 a.C.', died:'483 a.C.', age:80,
+  country:'Índia — Lumbini (atual Nepal)', timeline_year:-563,
+  parents:'Suddhodana (rei do clã Shakya) e Mahamaya (que morreu no parto)',
+  death:'Morreu aos 80 anos após comer cogumelos estragados (ou carne de porco, as versões divergem). Sua última refeição foi uma dádiva de um ferreiro. Morreu em meditação, rodeado por discípulos.',
+  tags:['espiritualidade','filosofia'], cats:['espiritualidade','filosofia'],
+  wealth:'★☆☆☆☆ — Renunciou a um reino para encontrar a verdade. Viveu como monge mendicante.',
+  wisdom:'★★★★★ — Fundou uma das tradições de sabedoria mais profundas da humanidade. 500 milhões de seguidores hoje.',
+  mainWork:'Não escreveu nada. Seus ensinamentos (Dharma) foram transmitidos oralmente e compilados após sua morte no Cânone Pali.',
+  legacy:'Fundador do Budismo. Seus ensinamentos sobre sofrimento, impermanência e liberação influenciaram psicologia moderna, mindfulness, neurociência e filosofia ocidental.',
+  quote:'A mente é tudo. O que você pensa, você se torna.',
+  quote2:'Três coisas não podem ficar escondidas por muito tempo: o sol, a lua e a verdade.',
+  words:['Impermanência','Compaixão','Libertação'],
+  summary:'Príncipe que abandonou o palácio aos 29 anos após ver pela primeira vez um ancião, um doente, um cadáver e um monge. Praticou ascetismo extremo por anos — quase morreu de fome. Então encontrou o "caminho do meio" e alcançou a iluminação sob uma figueira em Bodh Gaya. Passou os 45 anos seguintes ensinando, caminhando pela Índia, conversando com reis e mendigos igualmente.',
+  family:'Casado com Yashodhara, com quem teve um filho, Rahula. Abandonou ambos na noite em que partiu em busca da iluminação. Rahula mais tarde se tornou monge budista.',
+  context:'Nasceu em Lumbini, no atual Nepal. Criado num palácio de luxo pelo pai que queria protegê-lo do sofrimento do mundo.'
+},
+
+{
+  id:'rumi', name:'Rumi', role:'O Poeta do Amor Divino',
+  era:'Império Persa — Século XIII', born:'1207', died:'1273', age:66,
+  country:'Pérsia — Balcão (atual Afeganistão) → Konya (atual Turquia)', timeline_year:1207,
+  parents:'Bahauddin Walad (teólogo sufi) e Mu\'mina Hatun',
+  death:'Morreu de doença em Konya, atual Turquia. Dizem que sua morte foi uma festa — pois ele a chamava de "casamento com Deus". Cristãos, judeus e muçulmanos compareceram ao funeral.',
+  tags:['espiritualidade','filosofia','poesia'], cats:['espiritualidade','filosofia'],
+  wealth:'★★★☆☆ — Professor, líder espiritual. Sustentado pela comunidade.',
+  wisdom:'★★★★★ — O mais profundo sobre amor, perda e transformação. Vendido hoje mais que Shakespeare em inglês.',
+  mainWork:'Masnavi — poema épico místico de 25.000 versos. Um dos maiores textos literários da história.',
+  legacy:'Fundador da Ordem Mevlevi (os Dervixes Rodopiantes). Vendido em inglês mais que qualquer outro poeta. Lido igualmente por cristãos, muçulmanos, judeus e ateus.',
+  quote:'Lá fora, além das ideias de certo e errado, há um campo. Eu te encontrarei lá.',
+  quote2:'O que você busca também te busca.',
+  words:['Amor','Transformação','Divino'],
+  summary:'Teólogo e jurista que virou poeta após o encontro com o dervixe errante Shams de Tabriz — que desapareceu misteriosamente (possivelmente assassinado pelos discípulos ciumentos de Rumi). A dor do encontro e da perda transformou Rumi num dos maiores poetas da história humana. Girou. Chorou. Escreveu. 800 anos depois, é o poeta mais vendido nos Estados Unidos.',
+  family:'Casado com Gawhar Khatun, com quem teve dois filhos. Depois casou-se com Kerra Khatun, viúva com filhos.',
+  context:'Nasceu em Balcão (atual Afeganistão). Fugiu para o oeste com a família para escapar da invasão mongol. Fixou-se em Konya, na Anatólia.'
+},
+
+// ── RENASCIMENTO E MODERNIDADE INICIAL ──────────────────
+{
+  id:'maquiavel', name:'Maquiavel', role:'O Pai da Ciência Política Moderna',
+  era:'Renascimento Italiano', born:'1469', died:'1527', age:57,
+  country:'Itália — Florença', timeline_year:1469,
+  parents:'Bernardo di Niccolò Machiavelli (advogado) e Bartolomea di Stefano Nelli',
+  death:'Morreu de pleurisia (infecção pulmonar) em Florença. Meses antes havia tentado, sem sucesso, recuperar sua posição política com os Médici.',
+  tags:['politica','filosofia'], cats:['politica','filosofia'],
+  wealth:'★★☆☆☆ — Funcionário de carreira. Caiu em desgraça, foi torturado e exilado internamente. Morreu sem prestígio.',
+  wisdom:'★★★★☆ — Viu o poder como ele é, não como gostaríamos que fosse. Isso o tornou odiado e indispensável.',
+  mainWork:'O Príncipe — o manual mais honesto (e amoral) de como obter e manter o poder político.',
+  legacy:'Inventou a análise política realista. Influenciou Napoleão, Bismarck, Lenin, Churchill e Henry Kissinger.',
+  quote:'É melhor ser temido do que amado, se você não pode ser ambos.',
+  quote2:'Os homens ofendem menos facilmente aquele que se faz amar do que aquele que se faz temer.',
+  words:['Poder','Realismo','Astúcia'],
+  summary:'Diplomata brilhante da República de Florença por 14 anos. Quando os Médici retomaram o poder em 1512, foi preso, torturado (acusado falsamente de conspiração) e exilado para sua propriedade no campo. Escreveu O Príncipe em poucos meses — um presente dedicado a Lorenzo de Médici na esperança de recuperar seu posto. O presente foi ignorado. O livro sobreviveu a todos.',
+  family:'Casado com Marietta Corsini, com quem teve seis filhos. O casamento era estável mas sem paixão — Maquiavel tinha várias amantes e escrevia sobre elas com candura embaraçosa.',
+  context:'Nasceu em Florença numa família nobre mas sem riqueza. Entrou para o serviço público aos 29 anos e rapidamente se tornou indispensável.'
+},
+
+{
+  id:'descartes', name:'René Descartes', role:'O Fundador da Filosofia Moderna',
+  era:'Europa — Século XVII', born:'1596', died:'1650', age:53,
+  country:'França — La Haye en Touraine', timeline_year:1596,
+  parents:'Joachim Descartes (conselheiro do Parlamento) e Jeanne Brochard (morreu um ano após o nascimento de Descartes)',
+  death:'Morreu de pneumonia em Estocolmo, em fevereiro, após ser convocado pela rainha Cristina da Suécia para dar aulas às 5h da manhã. O frio o matou.',
+  tags:['filosofia','matematica','ciencia'], cats:['filosofia','ciencia'],
+  wealth:'★★★☆☆ — Herdou uma pequena fortuna do pai. Viveu modestamente por escolha.',
+  wisdom:'★★★★★ — Reiniciou a filosofia do zero com uma única pergunta: o que posso saber com certeza?',
+  mainWork:'Meditações sobre Filosofia Primeira — onde estabelece a dúvida metódica e o cogito.',
+  legacy:'Inventou o plano cartesiano (geometria analítica). Separou mente e corpo (dualismo cartesiano). Fundou o método da dúvida sistemática — base do método científico moderno.',
+  quote:'Penso, logo existo.',
+  quote2:'A leitura de todos os bons livros é uma conversa com as mentes mais brilhantes dos séculos passados.',
+  words:['Dúvida','Método','Certeza'],
+  summary:'Passou a vida viajando pela Europa para evitar controvérsias religiosas — publicava sob pseudônimo, seguia as notícias das condenações de Galileu com ansiedade. Dormia até tarde (às vezes até o meio-dia) e dizia que a cama era o melhor lugar para pensar. Ficou obcecado pela questão: o que posso saber com absoluta certeza? Sua resposta — "Penso, logo existo" — é a frase filosófica mais famosa da história.',
+  family:'Nunca se casou. Teve uma filha ilegítima, Francine, com uma criada holandesa. A criança morreu aos cinco anos de escarlatina — a maior dor de sua vida.',
+  context:'Nasceu em La Haye (hoje Descartes), França. Educado pelos jesuítas. Serviu em exércitos europeus como forma de ver o mundo antes de se dedicar à filosofia.'
+},
+
+{
+  id:'spinoza', name:'Spinoza', role:'O Filósofo Excomungado que Viu Deus em Tudo',
+  era:'Europa — Século XVII', born:'1632', died:'1677', age:44,
+  country:'Holanda — Amsterdã', timeline_year:1632,
+  parents:'Miguel de Spinoza (comerciante judeu português) e Hanna Deborah',
+  death:'Morreu de tuberculose aos 44 anos. A doença provavelmente foi acelerada pelo pó de vidro que inalava polindo lentes — seu sustento.',
+  tags:['filosofia'], cats:['filosofia'],
+  wealth:'★☆☆☆☆ — Recusou uma cátedra em Heidelberg para manter sua liberdade intelectual. Vivia polindo lentes ópticas.',
+  wisdom:'★★★★★ — Einstein disse que acreditava no "Deus de Spinoza". Hegel o chamou de "o Cristo da filosofia".',
+  mainWork:'Ética — escrita em forma de teoremas geométricos. A ideia central: Deus e Natureza são a mesma coisa.',
+  legacy:'O panteísmo moderno. A ideia de separação entre Estado e Igreja. A crítica bíblica histórica. Influenciou diretamente o Iluminismo, Goethe, Hegel e Einstein.',
+  quote:'A liberdade é a necessidade compreendida.',
+  quote2:'A paz não é a ausência de guerra; é uma virtude, um estado de espírito, uma disposição para a benevolência, a confiança e a justiça.',
+  words:['Liberdade','Deus','Natureza'],
+  summary:'Filho de judeus portugueses exilados em Amsterdã. Excomungado da comunidade judaica aos 23 anos com a maldição mais severa já registrada — nenhum judeu podia se aproximar a menos de 2 metros dele. Nunca se retratou. Vivia polindo lentes, recusava cargos e patronos para preservar sua liberdade. Morreu jovem, sozinho, e reconhecido apenas postumamente como um dos maiores filósofos da história.',
+  family:'Nunca se casou. Sem filhos. A excomunhão o separou da família e da comunidade.',
+  context:'Nasceu em Amsterdã numa família de mercadores judeus sefarditas. Aprendeu hebreu, latim, filosofia holandesa e medieval.'
+},
+
+// ── ILUMINISMO ───────────────────────────────────────────
+{
+  id:'kant', name:'Immanuel Kant', role:'O Filósofo da Razão Pura',
+  era:'Iluminismo Alemão — Século XVIII', born:'1724', died:'1804', age:79,
+  country:'Alemanha — Königsberg (atual Kaliningrado, Rússia)', timeline_year:1724,
+  parents:'Johann Georg Kant (artesão) e Anna Regina Reuter (artesã piedosa)',
+  death:'Morreu de velhice, demência senil e exaustão. Suas últimas palavras foram: "Es ist gut" — "Está bom."',
+  tags:['filosofia'], cats:['filosofia'],
+  wealth:'★★☆☆☆ — Professor universitário. Nunca saiu de Königsberg. Vida modesta e metódica.',
+  wisdom:'★★★★★ — O mais rigoroso. Deu à filosofia o equivalente de uma revolução copernicana.',
+  mainWork:'Crítica da Razão Pura — o texto filosófico mais difícil e mais importante dos últimos 300 anos.',
+  legacy:'Separou o que podemos conhecer do que não podemos. Fundou a ética deontológica — o imperativo categórico. Influenciou absolutamente toda filosofia posterior.',
+  quote:'Age apenas segundo a máxima pela qual possas ao mesmo tempo querer que ela se torne uma lei universal.',
+  quote2:'Duas coisas enchem meu espírito de admiração e reverência: o céu estrelado acima de mim e a lei moral dentro de mim.',
+  words:['Razão','Dever','Universal'],
+  summary:'Nunca saiu de Königsberg, a cidade onde nasceu. Sua rotina era tão precisa que os moradores acertavam os relógios quando o viam passar. Acordava às 5h, tomava café, escrevia, lecionava, almoçava com amigos, caminhava exatamente uma hora. Repetiu isso por décadas. Nunca se casou. Nunca viajou. E produziu a maior revolução na filosofia desde os gregos.',
+  family:'Nunca se casou. Sem filhos. Amigos próximos eram sua família funcional.',
+  context:'Nasceu em Königsberg, Prússia (atual Kaliningrado, Rússia). Filho de artesão, educado por pietistas luteranos.'
+},
+
+{
+  id:'voltaire', name:'Voltaire', role:'O Grande Iluminista — Demolidor de Dogmas',
+  era:'Iluminismo Francês — Século XVIII', born:'1694', died:'1778', age:83,
+  country:'França — Paris', timeline_year:1694,
+  parents:'François Arouet (notário) e Marie Marguerite Daumard',
+  death:'Morreu em Paris aos 83 anos, alguns meses após ter retornado triunfalmente à capital após 28 anos de exílio. Morreu no auge da glória.',
+  tags:['filosofia','politica'], cats:['filosofia','politica'],
+  wealth:'★★★★★ — Muito rico. Acumulou fortuna com especulações financeiras, herança e seu próprio trabalho.',
+  wisdom:'★★★★☆ — O mais eficaz em comunicação. Tornou ideias complexas devastadoramente claras.',
+  mainWork:'Cândido — sátira filosófica que destruiu o otimismo ingênuo em 100 páginas.',
+  legacy:'Pai do anticlericalismo moderno. Lutou pela tolerância religiosa, liberdade de expressão e contra a tortura judicial. Influenciou diretamente a Revolução Francesa e os Pais Fundadores dos EUA.',
+  quote:'Não concordo com o que você diz, mas defenderei até a morte o seu direito de dizê-lo.',
+  quote2:'O senso comum não é tão comum assim.',
+  words:['Tolerância','Ironia','Liberdade'],
+  summary:'Preso na Bastilha duas vezes. Exilado da França por décadas. Viveu na Prússia, na Suíça, em Genebra. Escreveu de tudo — tragédias, sátiras, dicionários filosóficos, contos, história. Usou o humor como arma contra a Igreja, a superstição e o absolutismo com mais eficácia do que qualquer argumento sério poderia ter feito.',
+  family:'Nunca se casou formalmente. Teve um longo relacionamento com a Marquesa du Châtelet — matemática brilhante — que morreu no parto de um filho de outro homem. Ele ficou devastado.',
+  context:'Nasceu em Paris numa família burguesa. Adotou o pseudônimo Voltaire ainda jovem.'
+},
+
+
+// ── SECULO XIX ───────────────────────────────────────────
+
+
+{
+  id:'nietzsche', name:'Nietzsche', role:'O Filósofo do Martelo',
+  era:'Alemanha — Século XIX', born:'1844', died:'1900', age:55,
+  country:'Alemanha — Röcken, Saxônia', timeline_year:1844,
+  parents:'Carl Ludwig Nietzsche (pastor luterano, morreu quando Nietzsche tinha 5 anos) e Franziska',
+  death:'Colapsou mentalmente aos 44 anos — sífilis ou tumor, nunca confirmado. Passou os últimos 11 anos em silêncio vegetativo. Morreu sem ver suas ideias compreendidas.',
+  tags:['filosofia','moderno'], cats:['filosofia','moderno'],
+  wealth:'★☆☆☆☆ — Salários de professor e pensões mínimas. Morreu praticamente indigente.',
+  wisdom:'★★★★★ — Via mais longe que todos — por isso ficou tão isolado.',
+  mainWork:'Assim Falou Zaratustra — a obra mais poética da filosofia.',
+  legacy:'Destruiu a moral do rebanho. Anunciou a morte de Deus como diagnóstico cultural. Influenciou Freud, Jung, Heidegger, Camus, Sartre.',
+  quote:'O que não me mata, me fortalece.',
+  quote2:'Aquele que tem um porquê para viver suporta qualquer como.',
+  words:['Poder','Superação','Abismo'],
+  summary:'Professor de filologia clássica aos 24 anos — sem sequer ter terminado o doutorado. Amigo e depois inimigo de Wagner. Solitário crônico, enxaquecas devastadoras, visão quase nula. Escreveu seus livros mais revolucionários em surtos de lucidez entre crises de dor. Sua irmã distorceu suas ideias após sua morte para uso nazista — uma das maiores traições intelectuais da história.',
+  family:'Nunca se casou. Apaixonou-se por Lou Salomé, que o recusou. Sua irmã Elisabeth controlou seu espólio e distorceu sua filosofia.',
+  context:'Nasceu em Röcken, Saxônia prussiana. Cresceu num ambiente de pietismo luterano — o que tornaria sua crítica ao cristianismo ainda mais profunda.'
+},
+
+
+// ── MILITARES E LÍDERES ──────────────────────────────────
+{
+  id:'alexandre', name:'Alexandre, o Grande', role:'O Maior Conquistador da História',
+  era:'Macedônia — 4º Século a.C.', born:'356 a.C.', died:'323 a.C.', age:32,
+  country:'Macedônia — Pela', timeline_year:-356,
+  parents:'Filipe II da Macedônia e Olímpia (princesa do Épiro)',
+  death:'Morreu em Babilônia aos 32 anos. Causa desconhecida: febre tifóide, envenenamento, alcoolismo, ou combinação. Seus generais esperaram 6 dias para agir enquanto ele agonizava.',
+  tags:['militar','politica'], cats:['militar','politica'],
+  wealth:'★★★★★ — Conquistou o Império Persa — a maior riqueza do mundo antigo.',
+  wisdom:'★★★★☆ — Gênio militar incomparável. Estrategista, psicólogo de massas, líder carismático.',
+  mainWork:'Não escreveu. Suas campanhas foram documentadas por Arriano, Plutarco e Diodoro.',
+  legacy:'Criou a maior rota de comércio da história antiga. Helenizou o Oriente Médio e a Pérsia. A cidade de Alexandria (Egito) ainda existe.',
+  quote:'Não há nada impossível para aquele que tenta.',
+  quote2:'Prefiro viver uma vida curta e gloriosa a uma longa e obscura.',
+  words:['Conquista','Glória','Velocidade'],
+  summary:'Tutoreado por Aristóteles. Assumiu o trono da Macedônia aos 20 anos após o assassinato do pai. Em 13 anos, conquistou a Grécia, o Egito, a Pérsia, o Afeganistão e chegou até o Punjab, na Índia. Nunca perdeu uma batalha. Fundou mais de 20 cidades chamadas Alexandria. Morreu antes de completar 33 anos, sem herdeiro claro — seu império se fragmentou em questão de anos.',
+  family:'Casado com Roxana (princesa persa), com quem teve Alexandre IV — nascido após a morte do pai. Teve outros relacionamentos, inclusive uma possível relação com seu general Heféstion, a pessoa que mais amou na vida. Heféstion morreu pouco antes de Alexandre.',
+  context:'Nasceu em Pela, capital da Macedônia. Desde criança mostrou coragem e inteligência excepcionais. Seu pai Filipe II transformou a Macedônia em potência regional antes de ser assassinado.'
+},
+
+{
+  id:'napoleao', name:'Napoleão Bonaparte', role:'O Filho da Revolução que Virou Imperador',
+  era:'França — Séculos XVIII-XIX', born:'1769', died:'1821', age:51,
+  country:'França — nasceu em Ajácio, Córsega', timeline_year:1769,
+  parents:'Carlo Bonaparte (advogado) e Letizia Ramolino',
+  death:'Morreu exilado na ilha de Santa Helena, no Atlântico Sul. Possivelmente envenenado por arsênio no papel de parede, ou por úlcera estomacal. Morreu lentamente, isolado do mundo que havia dominado.',
+  tags:['militar','politica'], cats:['militar','politica'],
+  wealth:'★★★★★ — Imperador da França. A riqueza de um continente.',
+  wisdom:'★★★★☆ — Gênio militar e político. Cometeu erros monumentais (Rússia, Waterloo) mas a visão era incomparável.',
+  mainWork:'Não escreveu obras filosóficas. O Código Napoleônico — sistema legal que ainda rege França, Québec, Louisiana e dezenas de países.',
+  legacy:'O Código Napoleônico. A reorganização da Europa. O conceito de estado-nação moderno. Influenciou Clausewitz, Tolstói e toda a estratégia militar moderna.',
+  quote:'A imaginação governa o mundo.',
+  quote2:'Impossible n\'est pas français. (Impossível não é uma palavra francesa.)',
+  words:['Ambição','Código','Império'],
+  summary:'Corso que se tornou francês por acidente histórico. General aos 24 anos. Controlou a França aos 30. Imperador aos 34. Dominou a Europa por uma década. Perdeu tudo na Rússia, foi exilado, escapou, foi derrotado em Waterloo e exilado para sempre. Em Santa Helena, ditou suas memórias e culpou a todos, menos a si mesmo. Morreu provavelmente de úlcera, possivelmente envenenado.',
+  family:'Casado duas vezes: com Josefina de Beauharnais (que amou mas divorciou por não ter filhos) e com Maria Luísa da Áustria (com quem teve um filho, Napoleão II, que morreu jovem). Teve filhos ilegítimos.',
+  context:'Nasceu na Córsega, ilha que passou da Gênova para a França no ano anterior ao seu nascimento. Era tecnicamente italiano. Sofreu bullying na academia militar francesa por ser estrangeiro.'
+},
+
+
+{
+  id:'churchill', name:'Winston Churchill', role:'O Homem que Recusou Capitular',
+  era:'Reino Unido — Século XX', born:'1874', died:'1965', age:90,
+  country:'Reino Unido — Woodstock, Oxfordshire', timeline_year:1874,
+  parents:'Lord Randolph Churchill (político) e Lady Jennie Jerome (americana)',
+  death:'Morreu de acidente vascular cerebral aos 90 anos. Ficou em coma por 14 dias antes de morrer. O funeral foi o maior funeral de Estado do século XX.',
+  tags:['politica','militar'], cats:['politica','militar'],
+  wealth:'★★★★☆ — Nobre de nascimento. Ganhou o Nobel de Literatura. Sempre em dívida apesar de rico — vivia além dos meios.',
+  wisdom:'★★★★★ — O líder mais importante do século XX. Salvou a democracia ocidental com palavras antes das armas.',
+  mainWork:'The Second World War — sua história da guerra em 6 volumes. Ganhou o Nobel de Literatura por isso.',
+  legacy:'Salvou a Grã-Bretanha (e provavelmente a democracia ocidental) da Alemanha nazista. Cunhou o termo "cortina de ferro". Modelo definitivo de liderança em crise.',
+  quote:'Nunca, nunca, nunca desista.',
+  quote2:'O sucesso é a capacidade de ir de fracasso em fracasso sem perder o entusiasmo.',
+  words:['Resistência','Discurso','Determinação'],
+  summary:'Reprovado no exame de admissão à academia militar duas vezes. Jornalista de guerra, fugiu de uma prisão na África do Sul. Eleito ao Parlamento. Fracassou na Primeira Guerra. Perdeu eleições. Ficou no "ostracismo" político por toda a década de 1930 enquanto avisava sobre Hitler — e ninguém ouvia. Foi chamado para liderar o país em 1940, quando parecia que tudo estava perdido. Seus discursos mobilizaram uma nação.',
+  family:'Casado com Clementine Hozier — um dos casamentos mais sólidos entre líderes históricos. Cinco filhos. Sofria de depressão que chamava de "o cão negro".',
+  context:'Nasceu no Palácio de Blenheim, Oxfordshire. Pai nobre, mãe americana. Teve infância solitária — os pais raramente estavam presentes.'
+},
+
+// ── MODERNOS ─────────────────────────────────────────────
+{
+  id:'darwin', name:'Charles Darwin', role:'O Homem que Explicou de Onde Viemos',
+  era:'Reino Unido — Século XIX', born:'1809', died:'1882', age:73,
+  country:'Reino Unido — Shrewsbury, Shropshire', timeline_year:1809,
+  parents:'Robert Darwin (médico rico) e Susannah Wedgwood',
+  death:'Morreu de insuficiência cardíaca em sua casa em Downe. Estava cercado pela família. Foi enterrado na Abadia de Westminster — ao lado de Isaac Newton.',
+  tags:['ciencia','moderno'], cats:['ciencia'],
+  wealth:'★★★★☆ — Família muito rica (avô era Wedgwood de cerâmica). Nunca precisou trabalhar por dinheiro.',
+  wisdom:'★★★★★ — A ideia mais importante e mais perturbadora da história da ciência.',
+  mainWork:'A Origem das Espécies (1859) — o livro mais importante da biologia e um dos mais importantes da história humana.',
+  legacy:'A teoria da evolução por seleção natural. Mudou para sempre a forma como a humanidade entende sua origem, sua biologia e seu lugar no cosmos.',
+  quote:'Não é o mais forte que sobrevive, nem o mais inteligente, mas o que melhor se adapta à mudança.',
+  quote2:'A ignorância gera mais confiança do que o conhecimento.',
+  words:['Evolução','Adaptação','Seleção'],
+  summary:'Estudou medicina (abandonou), depois teologia (não seguiu). Embarcou no HMS Beagle aos 22 anos para uma viagem de 5 anos ao redor do mundo. Nas Ilhas Galápagos, observou tentilhões com bicos diferentes — e os 20 anos seguintes foram dedicados a entender o que havia visto. Só publicou A Origem das Espécies quando soube que Alfred Russel Wallace havia chegado à mesma conclusão independentemente.',
+  family:'Casado com Emma Wedgwood (prima). Dez filhos — três morreram cedo. A morte da filha Anne aos 10 anos destruiu sua fé restante em Deus.',
+  context:'Nasceu em Shrewsbury. Família extraordinariamente culta: o avô Erasmus Darwin era já um naturalista e poeta famoso.'
+},
+
+{
+  id:'freud', name:'Sigmund Freud', role:'O Fundador da Psicanálise',
+  era:'Áustria — Século XX', born:'1856', died:'1939', age:83,
+  country:'Áustria — Freiberg, Morávia (atual República Tcheca)', timeline_year:1856,
+  parents:'Jakob Freud (comerciante de lã) e Amalia Nathansohn (muito mais jovem que o marido)',
+  death:'Morreu em Londres de câncer na mandíbula. Fumou charutos por décadas apesar de 33 cirurgias. Pediu ao médico que o ajudasse a morrer quando a dor se tornou insuportável. O médico concordou.',
+  tags:['ciencia','filosofia','moderno'], cats:['ciencia','moderno'],
+  wealth:'★★★☆☆ — Próspero médico e autor. Nunca muito rico, mas confortável.',
+  wisdom:'★★★★☆ — Suas teorias específicas foram muito contestadas, mas seu método e seu mapa do inconsciente mudaram tudo.',
+  mainWork:'A Interpretação dos Sonhos — o texto fundador da psicanálise.',
+  legacy:'Inventou o conceito moderno de inconsciente, ego, superego, id, repressão, transferência, e o método de associação livre. Mudou para sempre como a humanidade pensa sobre si mesma.',
+  quote:'O sonho é a via régia para o inconsciente.',
+  quote2:'A voz da razão é suave, mas não descansa até ser ouvida.',
+  words:['Inconsciente','Desejo','Repressão'],
+  summary:'Judeu vienense que criou uma nova ciência da mente. Fugia de conferências quando discordavam dele. Era territorialmente feroz com sua teoria — Jung, Adler e outros foram expulsos da "família" psicanalítica quando ousaram discordar. Escapou da Viena nazista em 1938 para Londres, graças à intervenção de princesas e governos. Levou sua coleção de antiguidades consigo.',
+  family:'Casado com Martha Bernays por quase 50 anos. Seis filhos. Sua filha Anna Freud também se tornou psicanalista famosa.',
+  context:'Nasceu em Freiberg, Morávia. A família mudou para Viena quando ele tinha 4 anos, onde passou quase toda a vida.'
+},
+
+{
+  id:'jung', name:'Carl Jung', role:'O Explorador do Inconsciente Coletivo',
+  era:'Suíça — Século XX', born:'1875', died:'1961', age:85,
+  country:'Suíça — Kesswil, Cantão de Turgóvia', timeline_year:1875,
+  parents:'Johann Paul Achilles Jung (pastor protestante) e Emilie Preiswerk',
+  death:'Morreu em sua casa em Küsnacht, à beira do Lago de Zurique, aos 85 anos. Dizem que, no dia de sua morte, uma tempestade derrubou o pinheiro favorito de seu jardim.',
+  tags:['ciencia','filosofia','moderno','espiritualidade'], cats:['ciencia','moderno','espiritualidade'],
+  wealth:'★★★★☆ — Médico de sucesso e autor amplamente publicado. Construiu sua própria torre em Bollingen.',
+  wisdom:'★★★★★ — O mais profundo sobre o que habita nas camadas invisíveis da psique humana.',
+  mainWork:'O Homem e Seus Símbolos — a introdução mais acessível ao pensamento junguiano.',
+  legacy:'Inventou os arquétipos, o inconsciente coletivo, os tipos psicológicos (base do teste MBTI), a sincronicidade e o processo de individuação.',
+  quote:'Quem olha para fora, sonha. Quem olha para dentro, desperta.',
+  quote2:'Não somos o que nos aconteceu. Somos o que escolhemos nos tornar.',
+  words:['Arquétipo','Sombra','Individuação'],
+  summary:'Começou como o herdeiro intelectual de Freud — eram o par mais famoso da psicologia. A ruptura foi devastadora para ambos. Jung mergulhou então em algo muito mais profundo e estranho: alquimia, mitologia, religiões orientais, ovnis, sincronicidade. Sua Torre de Bollingen — construída com as próprias mãos às margens do lago — é símbolo de um homem que precisava criar seu próprio mundo interior.',
+  family:'Casado com Emma Rauschenbach (muito rica), com quem teve cinco filhos. Manteve um relacionamento de décadas com Toni Wolff — com o conhecimento (difícil) da esposa.',
+  context:'Nasceu em Kesswil, Suíça. Filho de pastor. Teve visões e experiências espirituais desde criança que moldaram sua psicologia.'
+},
+
+{
+  id:'einstein', name:'Albert Einstein', role:'O Homem que Curvou o Espaço-Tempo',
+  era:'Alemanha / EUA — Século XX', born:'1879', died:'1955', age:76,
+  country:'Alemanha — Ulm, Württemberg', timeline_year:1879,
+  parents:'Hermann Einstein (comerciante) e Pauline Koch',
+  death:'Morreu de aneurisma da aorta em Princeton. Recusou cirurgia: "Quero ir quando quiser. É sem gosto prolongar artificialmente a vida."',
+  tags:['ciencia','moderno'], cats:['ciencia'],
+  wealth:'★★★☆☆ — Professor e pesquisador. Nunca acumulou riqueza. Viveu simplesmente.',
+  wisdom:'★★★★★ — A inteligência mais famosa da história humana. E humilde com isso.',
+  mainWork:'A teoria da relatividade especial (1905) e geral (1915). A equação E=mc².',
+  legacy:'Transformou para sempre a física, a cosmologia e a tecnologia. GPS, energia nuclear, lasers — tudo depende da relatividade.',
+  quote:'A imaginação é mais importante do que o conhecimento.',
+  quote2:'Insanidade é fazer a mesma coisa repetidamente e esperar resultados diferentes.',
+  words:['Relatividade','Imaginação','Curiosidade'],
+  summary:'Reprovado no exame de admissão à Escola Politécnica de Zurique na primeira tentativa. Trabalhou como examinador de patentes por anos enquanto escrevia os papers que mudariam a física. Em 1905 — o "ano miraculoso" — publicou quatro artigos revolucionários, cada um digno de um Nobel. Fugiu da Alemanha nazista em 1933 e nunca voltou. Viveu em Princeton até a morte.',
+  family:'Casado duas vezes. Primeiro com Mileva Marić (física sérvia, sua colega de faculdade). Depois com sua prima Elsa. Dois filhos com Mileva. Um dos filhos desenvolveu esquizofrenia.',
+  context:'Nasceu em Ulm, Alemanha. A família mudou para Munique e depois para a Suíça. Era judeu numa era crescentemente antissemita.'
+},
+
+{
+  id:'gandhi', name:'Mahatma Gandhi', role:'O Pai da Resistência Não-Violenta',
+  era:'Índia — Século XX', born:'1869', died:'1948', age:78,
+  country:'Índia — Porbandar, Gujarat', timeline_year:1869,
+  parents:'Karamchand Gandhi (ministro do Estado) e Putlibai',
+  death:'Assassinado a tiros por Nathuram Godse, um extremista hindu, em Nova Délhi em 30 de janeiro de 1948 — meses após a independência da Índia.',
+  tags:['politica','espiritualidade'], cats:['politica','espiritualidade'],
+  wealth:'★☆☆☆☆ — Renunciou a tudo voluntariamente. Vivia com um dhoti, sandálias e uma roca de fiar.',
+  wisdom:'★★★★★ — Provou que o poder moral pode vencer o poder militar. Uma ideia que mudou o século XX.',
+  mainWork:'Hind Swaraj (Autodomínio da Índia) — manifesto político escrito num navio em 10 dias.',
+  legacy:'Inspirou Martin Luther King Jr., Nelson Mandela e todo o movimento de direitos civis global. A resistência não-violenta como estratégia política.',
+  quote:'Seja a mudança que você quer ver no mundo.',
+  quote2:'Primeiro eles te ignoram, depois riem de você, depois lutam contra você, depois você vence.',
+  words:['Não-violência','Verdade','Autodomínio'],
+  summary:'Advogado indiano formado em Londres, foi humilhado num trem na África do Sul (expulso da primeira classe por ser não-branco) e passou 21 anos desenvolvendo a filosofia da resistência não-violenta. Voltou à Índia em 1915 e em 30 anos libertou o maior país do mundo da colonização britânica — usando jejuns, marchas e desobediência civil. Seus assassinos temiam seu poder moral mais do que qualquer arma.',
+  family:'Casado com Kasturba (noivado infantil, ela tinha 13 anos). Quatro filhos. Kasturba morreu presa pelos britânicos em 1944. Gandhi chorou sua morte publicamente.',
+  context:'Nasceu em Porbandar, Gujarat, numa família de comerciantes da casta Vaishya. Foi para Londres estudar direito aos 18 anos.'
+},
+
+{
+  id:'mandela', name:'Nelson Mandela', role:'O Prisioneiro que Libertou um País',
+  era:'África do Sul — Século XX', born:'1918', died:'2013', age:95,
+  country:'África do Sul — Mvezo, Cabo Oriental', timeline_year:1918,
+  parents:'Gadla Henry Mphakanyiswa (chefe de aldeia) e Nosekeni Fanny',
+  death:'Morreu de infecção pulmonar em Johannesburgo, aos 95 anos, rodeado pela família. Havia passado os últimos anos em silêncio — seu legado falava por ele.',
+  tags:['politica','espiritualidade'], cats:['politica'],
+  wealth:'★★★☆☆ — Presidente. Doou um terço do seu salário presidencial para obras sociais.',
+  wisdom:'★★★★★ — Provou que o ódio pode ser substituído pela dignidade sem perder a força.',
+  mainWork:'Longa Caminhada para a Liberdade — autobiografia. Um dos livros mais vendidos do século.',
+  legacy:'Fim do apartheid sem guerra civil. Modelo global de reconciliação. O político do século XX que mais se aproximou de um santo laico.',
+  quote:'Sempre parece impossível até que seja feito.',
+  quote2:'A educação é a arma mais poderosa que você pode usar para mudar o mundo.',
+  words:['Reconciliação','Dignidade','Perseverança'],
+  summary:'Advogado que se tornou líder do ANC. Preso por 27 anos na Ilha de Robben — 18 deles numa cela de 2x2 metros. Saiu sem amargura visível. Negociou o fim do apartheid sem guerra. Tornou-se presidente, governou por um mandato, e se aposentou — o que não é trivial para um líder africano. Perguntado se havia sentido ódio pelos guardas, respondeu: "Se eu odiasse, ainda estaria na prisão."',
+  family:'Casado três vezes. A segunda esposa, Winnie, foi uma líder de resistência por conta própria durante o encarceramento de Mandela. O casamento não sobreviveu à liberdade.',
+  context:'Nasceu numa aldeia rural do Transkei. O pai era chefe local. Mandela foi o primeiro da família a ir à escola.'
+},
+
+{
+  id:'taleb', name:'Nassim Nicholas Taleb', role:'O Filósofo do Risco e da Incerteza',
+  era:'Contemporâneo — Século XXI', born:'1960', died:'—', age:'vivo',
+  country:'Líbano — Amioum (emigrou para os EUA)', timeline_year:1960,
+  parents:'Nagib Taleb (oncologista e político) e Minerva Ghosn',
+  death:'Vivo. Levanta pesos pesados, discute no Twitter e escreve livros que perturbam economistas.',
+  tags:['filosofia','negocios','moderno'], cats:['filosofia','negocios','moderno'],
+  wealth:'★★★★☆ — Enriqueceu como trader apostando em eventos improváveis — especialmente no crash de 1987 e em 2008.',
+  wisdom:'★★★★★ — O mais relevante para o mundo atual. Cada livro seu antecipou crises que os especialistas não viram.',
+  mainWork:'Antifragil — o conceito que vai além da resiliência: o que melhora com o caos.',
+  legacy:'Cunhou "Cisne Negro", "Antifragil", "Via Negativa", "Skin in the Game". Mudou o pensamento sobre risco, incerteza e robustez.',
+  quote:'O vento apaga a vela e alimenta o fogo. Seja o fogo.',
+  quote2:'A informação é perniciosa para o conhecimento — especialmente para quem lê jornais.',
+  words:['Antifragil','Incerteza','Consequência'],
+  summary:'Cresceu no Líbano durante a guerra civil. Tornou-se trader, apostou em eventos improváveis, ficou rico. Virou acadêmico sem academia — ataca os economistas com a mesma arma que usa com todos: a exposição à consequência real. Quem não tem skin in the game não tem voz. Sua série Incerto (Cisne Negro, Antifragil, Iludido pelo Acaso, Arriscando a Própria Pele) é uma das obras mais importantes do nosso tempo.',
+  family:'Casado. Tem filhos. Extremamente discreto sobre vida pessoal — ao contrário da vida intelectual.',
+  context:'Nasceu em Amioum, Líbano, numa família grego-ortodoxa de origem síria. Cresceu durante a Guerra Civil Libanesa. Estudou em Paris e depois nos EUA (MBA na Wharton, PhD em Ciências da Decisão na Paris Dauphine).'
+},
+
+
+{
+  id:'tony', name:'Tony Gordo', role:'O Sábio Sem Túmulo',
+  era:'Criação de Taleb — Atemporal', born:'Fictício', died:'—', age:'∞',
+  country:'Nova Jersey, EUA (no universo de Taleb)', timeline_year:2012,
+  parents:'Família ítalo-americana de origem comercial',
+  death:'Personagem fictício — não morre. E é exatamente por isso que sobrevive.',
+  tags:['filosofia','moderno','negocios'], cats:['filosofia','moderno'],
+  wealth:'★★★★☆ — Especulador bem-sucedido. Rico por instinto e experiência, não por teoria.',
+  wisdom:'★★★★★ — O mais aplicado. Sabe o que sabe porque pagou para aprender na pele.',
+  mainWork:'Nenhuma. Não escreveu. Aparece nos livros de Nassim Taleb como contraponto ao intelectualismo vazio.',
+  legacy:'Representa o conhecimento tácito — o que vive no corpo, na experiência, no instinto — contra o conhecimento explícito que se aprende em sala de aula.',
+  quote:'Grande parte do que as outras pessoas sabem não vale a pena saber.',
+  quote2:'O que todos sabem não é conhecimento — é ruído de rebanho.',
+  words:['Prática','Instinto','Resultado'],
+  summary:'Tony Gordo não existiu. Taleb o criou para Antifragil como porta-voz do conhecimento real — aquele que não vem de universidade, não tem referência bibliográfica, não serve para conferência acadêmica, mas funciona quando a crise chega. Tony venceu no mercado financeiro não porque estudou modelos, mas porque aprendeu com erros reais e nunca confundiu o mapa com o território.',
+  family:'Família italiana do bairro, comerciantes.',
+  context:'Criado por Nassim Nicholas Taleb em Antifragil (2012) como arquétipo do homo empiricus.'
+},
+
+{
+  id:'dionisos', name:'Dionísio', role:'Deus do Caos, do Vinho e da Criação',
+  era:'Mitologia Grega', born:'Atemporal', died:'Imortal', age:'∞',
+  country:'Grécia (mitológico — Tebas ou Nisa)', timeline_year:-1200,
+  parents:'Zeus (rei dos deuses) e Sêmele (princesa mortal de Tebas)',
+  death:'Imortal. Não morre — renasce. Símbolo eterno do ciclo destruição-criação.',
+  tags:['espiritualidade','filosofia','simbolo'], cats:['espiritualidade','filosofia'],
+  wealth:'★★★★★ — Deus. A riqueza é o vinho, o êxtase, a fertilidade.',
+  wisdom:'★★★☆☆ — Não é sábio como os mortais. É selvagem como a natureza — e por isso mais honesto.',
+  mainWork:'Não escreveu. Inspirou as tragédias gregas — o teatro nasceu dos rituais dionisíacos.',
+  legacy:'Taleb o usa em Antifragil como símbolo do antifragil: o caos, o imprevisto, o que não pode ser controlado. Oposto de Apolo.',
+  quote:'O excesso revela o essencial.',
+  quote2:'O caos é o pai de toda criação.',
+  words:['Caos','Êxtase','Criação'],
+  summary:'Não é um filósofo — é um deus. Mas Nietzsche e depois Taleb o tornaram filosofia. Nietzsche opôs o espírito dionisíaco (caos, emoção, êxtase) ao espírito apolíneo (razão, forma, ordem). Para Taleb, Dionísio representa o que não pode ser controlado e que por isso mesmo é mais forte que qualquer sistema racional.',
+  family:'Filho de Zeus e Sêmele. A mãe morreu fulminada por um raio. Zeus salvou o feto costurando-o em sua própria coxa — daí Dionísio ser chamado de "nascido duas vezes".',
+  context:'Cultuado em toda a Grécia. Seu culto se espalhava por estados alterados — vinho, dança, música.'
+},
+
+// ── EMPREENDEDORES / ESTRATEGISTAS ──────────────────────
+{
+  id:'rockefeller', name:'John D. Rockefeller', role:'O Primeiro Bilionário da História',
+  era:'Estados Unidos — Século XIX-XX', born:'1839', died:'1937', age:97,
+  country:'EUA — Richford, Nova York', timeline_year:1839,
+  parents:'William Avery Rockefeller (charlatão itinerante e bigamista) e Eliza Davison (devota batista)',
+  death:'Morreu de arteriosclerose aos 97 anos. Passou seus últimos 40 anos tentando distribuir sua fortuna — a Standard Oil havia sido desmembrada pelo governo, mas ele continuou enriquecendo.',
+  tags:['negocios','moderno'], cats:['negocios'],
+  wealth:'★★★★★ — Equivalente a cerca de 400 bilhões de dólares atuais. O homem mais rico que já viveu.',
+  wisdom:'★★★★☆ — Gênio de eficiência, sistema e paciência. Leu a Bíblia todos os dias da vida.',
+  mainWork:'Cartas ao filho — compilação de conselhos que revelam sua filosofia de negócios e vida.',
+  legacy:'Fundou a Standard Oil, que controlou 90% do refino de petróleo dos EUA. Depois distribuiu mais de 500 milhões de dólares — fundou a Universidade de Chicago e a Rockefeller University.',
+  quote:'Se sua única meta é ficar rico, você nunca vai alcançá-la.',
+  quote2:'Não tenha medo de abandonar o bom pelo ótimo.',
+  words:['Sistema','Paciência','Eficiência'],
+  summary:'Filho de um pai que fingia ser médico e abandonou a família. Começou a trabalhar aos 16 anos. Aos 23, fundou sua primeira refinaria. Aos 31, controlava o refino de petróleo dos EUA. Usou integração vertical, contratos secretos com ferrovias e aquisições agressivas para construir o maior monopólio da história. O governo dos EUA o destruiu em 1911. Ele continuou enriquecendo. Viveu até 97 anos e distribuiu mais do que a maioria das pessoas ganha.',
+  family:'Casado com Laura Spelman por 50 anos. Quatro filhos, incluindo John D. Rockefeller Jr., que continuou sua filantropia.',
+  context:'Nasceu em Richford, Nova York. Cresceu com escassez e instabilidade por causa do pai ausente.'
+},
+
+{
+  id:'carnegie', name:'Andrew Carnegie', role:'O Imigrante que Construiu o Aço Americano',
+  era:'Estados Unidos — Século XIX-XX', born:'1835', died:'1919', age:83,
+  country:'Escócia → EUA — Dunfermline, Escócia', timeline_year:1835,
+  parents:'William Carnegie (tecelão) e Margaret Morrison',
+  death:'Morreu de broncopneumonia em sua casa em Lenox, Massachusetts. Havia distribuído 90% de sua fortuna em vida.',
+  tags:['negocios','moderno'], cats:['negocios'],
+  wealth:'★★★★★ — Em valores atuais, equivalente a cerca de 300 bilhões de dólares.',
+  wisdom:'★★★★☆ — "Homem que morre rico, morre desonrado." Uma das ideias mais radicais já expressas por um bilionário.',
+  mainWork:'O Evangelho da Riqueza — ensaio que argumenta que os ricos têm obrigação moral de distribuir sua riqueza em vida.',
+  legacy:'Fundou 2.509 bibliotecas públicas ao redor do mundo. Carnegie Hall. Carnegie Mellon University. Modelo do filantropo moderno.',
+  quote:'O homem que morre rico, morre desonrado.',
+  quote2:'Concentre seus esforços e energias em um único objetivo.',
+  words:['Aço','Filantropia','Foco'],
+  summary:'Imigrou da Escócia para os EUA com 13 anos, na pobreza. Trabalhou como mensageiro de telégrafo, operador de telégrafo, assistente de superintendente ferroviário. Investiu em empresas certas no momento certo. Construiu o maior império do aço da história. Aos 65 anos, vendeu tudo para J.P. Morgan e passou o resto da vida doando.',
+  family:'Casado tardiamente, aos 51 anos, com Louise Whitfield. Uma filha. Sua mãe era o grande amor de sua vida — esperou ela morrer para se casar.',
+  context:'Nasceu em Dunfermline, Escócia. Família de tecelões que perdeu o sustento para as máquinas industriais. Emigrou para Pittsburgh em 1848.'
+},
+
+
+// ── ESPIRITUALIDADE AVANCADA ─────────────────────────────
+
+
+// ── RENASCENCA E CIENCIA ─────────────────────────────────
+{
+  id:'davinci', name:'Leonardo da Vinci', role:'O Homem Mais Curioso que Existiu',
+  era:'Renascimento Italiano — Século XV-XVI', born:'1452', died:'1519', age:67,
+  country:'Itália — Vinci, Toscana', timeline_year:1452,
+  parents:'Ser Piero da Vinci (notário) e Caterina (camponesa — filho ilegítimo)',
+  death:'Morreu na França, no Castelo de Clos Lucé, hóspede do rei Francisco I da França. Dizem que morreu nos braços do rei.',
+  tags:['ciencia','arte','filosofia'], cats:['ciencia','filosofia'],
+  wealth:'★★★☆☆ — Sustentado por patronos toda a vida: Sforza em Milão, os Médici em Florença, finalmente o rei da França.',
+  wisdom:'★★★★★ — A curiosidade como método. A imaginação como ferramenta. O homem mais completo da história.',
+  mainWork:'Cadernos — mais de 7.000 páginas de anotações, desenhos, projetos, anatomia, física, botânica, engenharia.',
+  legacy:'A Mona Lisa e A Última Ceia. Projetos de helicóptero, submarino, robô e energia solar — com 500 anos de antecedência. Anatomia humana por dissecação.',
+  quote:'Aprendi que a coisa mais difícil de enxergar é o que está diante dos seus olhos.',
+  quote2:'A simplicidade é o último grau de sofisticação.',
+  words:['Curiosidade','Visão','Síntese'],
+  summary:'Filho ilegítimo de notário e camponesa. Não pode estudar nas universidades por causa do nascimento. Aprendeu por observação obsessiva. Pintou, esculpiu, projetou máquinas de guerra, estudou anatomia dissecando cadáveres à noite, projetou cidades, canais, teatros, óperas. Deixou a maior parte das obras inacabadas — não por preguiça, mas porque a próxima pergunta era sempre mais interessante do que a resposta atual.',
+  family:'Nunca se casou. Provavelmente homossexual — foi acusado de sodomia duas vezes na juventude (e absolvido). Teve como parceiro intelectual e provavelmente afetivo o discípulo Gian Giacomo Caprotti (apelidado Salaì).',
+  context:'Nasceu em Vinci, Toscana. Filho ilegítimo — sua condição social o impediu de frequentar universidades, o que paradoxalmente o tornou mais original: aprendeu diretamente da natureza.'
+},
+
+{
+  id:'newton', name:'Isaac Newton', role:'O Homem que Descobriu as Leis do Universo',
+  era:'Reino Unido — Século XVII-XVIII', born:'1643', died:'1727', age:84,
+  country:'Reino Unido — Woolsthorpe, Lincolnshire', timeline_year:1643,
+  parents:'Isaac Newton (fazendeiro, morreu 3 meses antes do nascimento do filho) e Hannah Ayscough',
+  death:'Morreu de insuficiência renal em Londres aos 84 anos. Nunca se casou, nunca saiu da Inglaterra. Deixou uma das maiores fortunas científicas da história.',
+  tags:['ciencia','matematica'], cats:['ciencia'],
+  wealth:'★★★★☆ — Diretor da Casa da Moeda Real. Acumulou riqueza considerável no final da vida.',
+  wisdom:'★★★★★ — A maior mente científica individual da história. Einstein disse que ele era superior.',
+  mainWork:'Principia Mathematica — o livro que explicou as leis do movimento e da gravidade. Um dos mais importantes já escritos.',
+  legacy:'Lei da gravidade. Cálculo diferencial. Óptica. Espectro de cores. Transformou física, matemática e astronomia de uma vez.',
+  quote:'Se enxerguei mais longe foi por estar de pé sobre ombros de gigantes.',
+  quote2:'O que sabemos é uma gota; o que ignoramos é um oceano.',
+  words:['Gravidade','Lei','Infinito'],
+  summary:'Nasceu prematuro, a família não esperava que sobrevivesse. O pai havia morrido meses antes. Sua mãe se casou novamente quando ele tinha 3 anos e o deixou com os avós — ele nunca perdoou completamente. Era vingativo, paranóico e solitário. Passou anos numa guerra pública com Leibniz sobre quem havia inventado o cálculo. Ao mesmo tempo, descobriu a gravidade, inventou o cálculo e explicou as leis do movimento. Era também alquimista e teólogo obsessivo.',
+  family:'Nunca se casou. Sem filhos. Sem amigos próximos por escolha.',
+  context:'Nasceu em Woolsthorpe, Lincolnshire. Filho póstumo de fazendeiro. Criado pelos avós maternos.'
+},
+
+{
+  id:'galileu', name:'Galileu Galilei', role:'O Pai da Ciência Moderna',
+  era:'Renascimento Italiano — Século XVI-XVII', born:'1564', died:'1642', age:77,
+  country:'Itália — Pisa, Toscana', timeline_year:1564,
+  parents:'Vincenzo Galilei (músico e matemático) e Giulia Ammannati',
+  death:'Morreu de febre e palpitações cardíacas em sua villa perto de Florença — em prisão domiciliar imposta pela Inquisição. Cego nos últimos anos.',
+  tags:['ciencia'], cats:['ciencia'],
+  wealth:'★★★☆☆ — Professor bem pago e sustentado por patronos (os Médici). Nunca rico.',
+  wisdom:'★★★★★ — O primeiro a aplicar matemática e experimento à física. Criou o método científico moderno.',
+  mainWork:'Diálogo Sobre os Dois Máximos Sistemas do Mundo — o livro que o fez ser condenado pela Inquisição.',
+  legacy:'O método científico. O telescópio aperfeiçoado. A confirmação do heliocentrismo. A separação de ciência e dogma.',
+  quote:'A matemática é o alfabeto com o qual Deus escreveu o universo.',
+  quote2:'Não se pode ensinar nada a uma pessoa; apenas pode-se ajudá-la a descobrir por si mesma.',
+  words:['Experimento','Matemática','Observação'],
+  summary:'Descobriu que objetos de massas diferentes caem na mesma velocidade (derrubando Aristóteles). Aperfeiçoou o telescópio e confirmou que a Terra girava em torno do Sol. A Inquisição o julgou por heresia. Com 69 anos, doente, ele se retratou para não ser queimado. Conta a lenda que murmurou ao se levantar: "E no entanto, ela se move." Passou os últimos 8 anos em prisão domiciliar.',
+  family:'Nunca se casou formalmente. Viveu com Marina Gamba por 12 anos e teve três filhos ilegítimos com ela. As duas filhas, por serem ilegítimas, foram colocadas num convento.',
+  context:'Nasceu em Pisa. Filho de músico e matemático que o influenciou profundamente. Estudou medicina antes de se dedicar à matemática e física.'
+},
+
+// ── OS 15 IMORTAIS FINAIS ────────────────────────────────
+
+{
+  id:'jesus', name:'Jesus de Nazaré', role:'O Homem que Dividiu a História em Dois',
+  era:'Judeia Romana — Século I', born:'~4 a.C.', died:'~30 d.C.', age:33,
+  country:'Israel — Nazaré, Galileia', timeline_year:-4,
+  parents:'José (carpinteiro) e Maria. Na fé cristã: filho de Deus e da Virgem Maria.',
+  death:'Crucificado por ordem do governador romano Pôncio Pilatos, após pressão das autoridades religiosas judaicas. Morreu numa cruz em Jerusalém. Para os cristãos, ressuscitou três dias depois.',
+  tags:['espiritualidade','filosofia','historia'], cats:['espiritualidade','filosofia'],
+  wealth:'★☆☆☆☆ — Não tinha onde reclinar a cabeça. Viveu da hospitalidade dos outros.',
+  wisdom:'★★★★★ — 2,4 bilhões de seguidores. A pessoa mais influente que já viveu, independente da crença.',
+  mainWork:'Não escreveu nada. Seus ensinamentos foram compilados nos Evangelhos (Mateus, Marcos, Lucas e João) décadas após sua morte.',
+  legacy:'O cristianismo — a maior religião do mundo. O calendário que usamos foi dividido pelo seu nascimento. Seus ensinamentos sobre amor, perdão e igualdade humana moldaram a civilização ocidental inteira.',
+  quote:'Amai-vos uns aos outros como eu vos amei.',
+  quote2:'A verdade vos libertará.',
+  words:['Amor','Perdão','Ressurreição'],
+  summary:'Carpinteiro judeu da Galileia que começou a pregar por volta dos 30 anos. Reuniu 12 discípulos, percorreu a região pregando o amor ao próximo, curando doentes e desafiando as autoridades religiosas. Foi visto como ameaça política e religiosa. Condenado e crucificado. A história que veio depois — a formação da Igreja, a expansão pelo mundo romano, as cruzadas, a arte do Renascimento, as catedrais — é a consequência direta de três anos de pregação de um homem sem posses na periferia do Império Romano.',
+  family:'Filho de José e Maria. Tinha irmãos — Tiago, José, Simão e Judas são mencionados nos Evangelhos. Nunca se casou, segundo os registros canônicos.',
+  context:'Nasceu em Belém (segundo os Evangelhos) ou Nazaré. Cresceu em Nazaré, na Galileia. Viveu numa região dominada pelo Império Romano, num povo que aguardava um messias libertador.'
+},
+
+{
+  id:'heraclito', name:'Heráclito', role:'O Filósofo do Fogo e da Mudança Eterna',
+  era:'Grécia Pré-Socrática', born:'535 a.C.', died:'475 a.C.', age:60,
+  country:'Grécia — Éfeso (atual Turquia)', timeline_year:-535,
+  parents:'Bloson — família aristocrática de Éfeso',
+  death:'Morreu de hidropisia (edema). Tentou curar-se enterrando-se em esterco de boi para drenar o líquido — e morreu assim. Uma morte tão estranha quanto sua filosofia.',
+  tags:['filosofia'], cats:['filosofia'],
+  wealth:'★★★☆☆ — Aristocrata. Renunciou ao cargo de rei-sacerdote hereditário em favor do irmão.',
+  wisdom:'★★★★★ — Dois mil anos antes de Taleb, já havia percebido que o caos e a mudança são a única constante.',
+  mainWork:'Sobre a Natureza — fragmentos. Escrevia de forma propositalmente obscura. Era chamado de "o Obscuro".',
+  legacy:'A ideia de que tudo flui (panta rhei). O fogo como princípio de tudo. A unidade dos opostos. Influenciou Platão, os estoicos, Hegel e Nietzsche.',
+  quote:'Não se pode entrar duas vezes no mesmo rio.',
+  quote2:'O caráter é o destino de um homem.',
+  words:['Fluxo','Fogo','Opostos'],
+  summary:'Aristocrata de Éfeso que renunciou ao poder por desprezo pelos homens — literalmente desprezava as pessoas e preferia ficar sozinho nas montanhas. Escrevia em aforismos deliberadamente enigmáticos para afastar os indignos. Sua ideia central: tudo está em constante fluxo, e os opostos são na verdade a mesma coisa vista de ângulos diferentes. Guerra e paz, dia e noite, vida e morte — são pares inseparáveis. Taleb é, em muitos sentidos, Heráclito com dados estatísticos.',
+  family:'Aristocrata que renunciou à herança real. Sem registros de família pessoal.',
+  context:'Nasceu em Éfeso, cidade jônica na costa da Ásia Menor. Aristocrata que virou filósofo solitário e misantropo.'
+},
+
+{
+  id:'epicuro', name:'Epicuro', role:'O Filósofo do Prazer Consciente',
+  era:'Grécia Helenística', born:'341 a.C.', died:'270 a.C.', age:71,
+  country:'Grécia — Samos (atual Turquia) → Atenas', timeline_year:-341,
+  parents:'Neocles (professor) e Quéstrate',
+  death:'Morreu de cálculos renais — em grande dor física. Sua última carta, escrita no leito de morte, descreve a dor com serenidade e afirma que a alegria espiritual supera o sofrimento do corpo.',
+  tags:['filosofia','etica'], cats:['filosofia'],
+  wealth:'★★☆☆☆ — Vivia com extrema simplicidade no seu jardim em Atenas. Pão, queijo e água eram seu padrão.',
+  wisdom:'★★★★★ — Mal compreendido por 2.000 anos. "Epicurista" virou sinônimo de glutão — o oposto do que ensinava.',
+  mainWork:'Carta a Meneceu — a síntese mais clara de sua filosofia. Quase todos os seus 300 livros foram perdidos.',
+  legacy:'A busca da ataraxia (paz de espírito) e aponia (ausência de dor) como forma suprema de prazer. Influenciou o utilitarismo, o liberalismo e a psicologia positiva moderna.',
+  quote:'Não estragues o que tens desejando o que não tens.',
+  quote2:'A morte não é nada para nós: quando existimos, a morte não está presente; quando a morte está presente, nós não existimos.',
+  words:['Prazer','Amizade','Serenidade'],
+  summary:'Fundou O Jardim — uma escola filosófica em Atenas aberta a mulheres, escravos e pessoas de todas as classes. Escândalo puro para a época. Ensinava que o maior prazer não é a indulgência, mas a ausência de dor e medo — especialmente o medo da morte. Vivia com pão, queijo e água e dizia que era mais feliz que os reis. A posteridade o deturpou: "epicurista" virou sinônimo de gourmet extravagante, o oposto exato do que ele era.',
+  family:'Nunca se casou. Seus amigos eram sua família — e a amizade era, para ele, o maior bem da vida.',
+  context:'Nasceu em Samos, filho de colono ateniense. Fundou escolas em várias cidades antes de se fixar em Atenas, onde viveu até morrer.'
+},
+
+{
+  id:'musashi', name:'Miyamoto Musashi', role:'O Samurai Invicto — 61 Duelos, 0 Derrotas',
+  era:'Japão — Período Edo, Século XVII', born:'1584', died:'1645', age:61,
+  country:'Japão — Província de Harima (atual Hyogo)', timeline_year:1584,
+  parents:'Shinmen Munisai (espadachim) e mãe desconhecida',
+  death:'Morreu de câncer pulmonar numa caverna onde se retirou para escrever O Livro dos Cinco Anéis. Morreu 2 semanas após terminar o livro. Escolheu a posição de um samurai em guarda — de joelhos, segurando a espada — e assim foi encontrado.',
+  tags:['militar','filosofia','estrategia'], cats:['militar','filosofia'],
+  wealth:'★★☆☆☆ — Viveu como rōnin (samurai sem mestre) errante. Nunca acumulou riqueza material.',
+  wisdom:'★★★★★ — Estratégia como filosofia de vida. Cada luta era também uma meditação.',
+  mainWork:'O Livro dos Cinco Anéis (Go Rin No Sho) — escrito nos últimos 2 anos de vida numa caverna. Tratado de estratégia estudado em Harvard Business School.',
+  legacy:'O maior espadachim da história japonesa. Seu Livro dos Cinco Anéis é estudado por executivos, militares e atletas de alto desempenho globalmente.',
+  quote:'Não faças o que é inútil.',
+  quote2:'Você pode vencer mil batalhas pela força, mas somente a sabedoria permite vencer sem luta.',
+  words:['Disciplina','Vazio','Estratégia'],
+  summary:'Lutou seu primeiro duelo aos 13 anos — e matou o oponente. Ao longo de décadas viajou pelo Japão desafiando os maiores espadachins. 61 duelos. Nenhuma derrota. Depois dos 30 anos, nunca mais usou uma espada real — usava um bokken (espada de madeira) e vencia da mesma forma. Passou a última fase da vida como pintor, escultor, poeta e filósofo. Entrou numa caverna em 1643 para escrever seu livro e ali permaneceu até morrer.',
+  family:'Nunca se casou. Adotou dois filhos. Era um espírito solitário por vocação.',
+  context:'Nasceu na Província de Harima. Filho de espadachim. Participou da Batalha de Sekigahara aos 16 anos pelo lado perdedor — e sobreviveu.'
+},
+
+{
+  id:'frankl', name:'Viktor Frankl', role:'O Homem que Encontrou Sentido em Auschwitz',
+  era:'Áustria — Século XX', born:'1905', died:'1997', age:92,
+  country:'Áustria — Viena', timeline_year:1905,
+  parents:'Gabriel Frankl (funcionário público) e Elsa Lion',
+  death:'Morreu de insuficiência cardíaca em Viena aos 92 anos. Ativo até o final — dava palestras e escalava montanhas na velhice.',
+  tags:['filosofia','ciencia','moderno','espiritualidade'], cats:['filosofia','moderno','espiritualidade'],
+  wealth:'★★★☆☆ — Professor e autor de sucesso. Em busca de Sentido foi traduzido para 24 línguas.',
+  wisdom:'★★★★★ — Quem sobreviveu ao pior que a humanidade pode fazer e ainda encontrou razão para viver — e ensinou isso — merece cinco estrelas.',
+  mainWork:'Em Busca de Sentido — escrito em 9 dias após a libertação. Um dos livros mais vendidos do século XX.',
+  legacy:'Fundador da Logoterapia — a psicoterapia baseada no sentido. A ideia central: podemos suportar qualquer como se tivermos um porquê.',
+  quote:'Aquele que tem um porquê para viver suporta quase qualquer como.',
+  quote2:'Quando não podemos mais mudar uma situação, somos desafiados a mudar a nós mesmos.',
+  words:['Sentido','Liberdade','Responsabilidade'],
+  summary:'Psiquiatra vienense que desenvolveu a logoterapia antes da guerra. Sobreviveu a Auschwitz, Dachau e dois outros campos de concentração. Perdeu a esposa, os pais e o irmão. Ao ser libertado, tinha o manuscrito do que seria Em Busca de Sentido parcialmente na memória — havia sido confiscado ao entrar no campo. Escreveu o livro em 9 dias. Depois passou 50 anos ensinando que o ser humano pode escolher sua atitude diante de qualquer circunstância.',
+  family:'Primeira esposa Tilly Grosser morreu em Bergen-Belsen. Casou-se novamente com Eleonore Schwindt após a guerra. Teve uma filha.',
+  context:'Nasceu em Viena numa família judaica de classe média. Estudou medicina e psiquiatria. Correspondeu-se com Freud ainda adolescente.'
+},
+
+{
+  id:'drucker', name:'Peter Drucker', role:'O Pai da Gestão Moderna',
+  era:'Áustria/EUA — Século XX', born:'1909', died:'2005', age:95,
+  country:'Áustria — Viena (emigrou para os EUA)', timeline_year:1909,
+  parents:'Adolph Drucker (advogado e economista) e Caroline Bond',
+  death:'Morreu de causas naturais aos 95 anos em Claremont, Califórnia. Estava escrevendo e aconselhando empresas até os 90 anos.',
+  tags:['negocios','filosofia','moderno'], cats:['negocios','moderno'],
+  wealth:'★★★☆☆ — Professor e consultor. Nunca cobrou honorários de organizações sem fins lucrativos.',
+  wisdom:'★★★★★ — Inventou o vocabulário do mundo corporativo moderno. CEO, gestão por objetivos, trabalhador do conhecimento — tudo é Drucker.',
+  mainWork:'O Executivo Eficaz — o guia mais prático já escrito sobre como um líder deve usar seu tempo.',
+  legacy:'Criou a gestão como disciplina. Assessorou GE, Intel, Procter & Gamble, Salvation Army. Influenciou Jack Welch, Steve Jobs e praticamente todo CEO relevante do século XX.',
+  quote:'O que é medido é gerenciado.',
+  quote2:'A melhor forma de prever o futuro é criá-lo.',
+  words:['Eficácia','Gestão','Conhecimento'],
+  summary:'Nasceu em Viena, estudou em Frankfurt, fugiu do nazismo para a Inglaterra e depois para os EUA. Foi professor em Claremont por décadas. Não era consultor tradicional — nunca dizia o que fazer. Fazia perguntas: "Qual é o seu negócio? Quem é seu cliente? O que seu cliente valoriza?" Aos 93 anos ainda ensinava, ainda escrevia, ainda aconselhava. Um dos poucos pensadores que foi igualmente relevante em todos os seus 65 anos de produção intelectual.',
+  family:'Casado com Doris Schmitz por 68 anos. Quatro filhos.',
+  context:'Nasceu em Viena em 1909. Família intelectual austríaca. Estudou direito em Frankfurt e Hamburgo. Fugiu para Londres em 1933 após a ascensão do nazismo.'
+},
+
+{
+  id:'tesla', name:'Nikola Tesla', role:'O Gênio que o Mundo Esqueceu — Por um Tempo',
+  era:'Séc. XIX-XX — EUA/Europa', born:'1856', died:'1943', age:86,
+  country:'Sérvia — Smiljan (atual Croácia) → EUA', timeline_year:1856,
+  parents:'Milutin Tesla (padre ortodoxo) e Đuka Mandić',
+  death:'Morreu sozinho num quarto de hotel em Nova York. Encontrado dois dias depois. Seus papéis foram confiscados pelo governo americano — e só devolvidos décadas depois.',
+  tags:['ciencia','moderno'], cats:['ciencia'],
+  wealth:'★☆☆☆☆ — Morreu praticamente sem dinheiro num quarto de hotel barato. Edison ficou rico. Tesla não.',
+  wisdom:'★★★★★ — A corrente alternada que ilumina o mundo é dele. O rádio é dele. A bobina de Tesla. O motor de indução. Tudo.',
+  mainWork:'Não escreveu um livro. Seus registros são patentes — mais de 300 — e anotações de laboratório.',
+  legacy:'A corrente alternada (CA) que alimenta toda a eletricidade moderna. O rádio (antes atribuído a Marconi). O motor de indução. A base teórica de toda a tecnologia sem fio.',
+  quote:'Se você quer descobrir os segredos do universo, pense em termos de energia, frequência e vibração.',
+  quote2:'O presente é deles. O futuro, pelo qual eu realmente trabalhei, é meu.',
+  words:['Frequência','Corrente','Visão'],
+  summary:'Sérvio que emigrou para os EUA com 28 anos, com quatro centavos no bolso e uma carta de recomendação para Thomas Edison. Trabalhou para Edison, foi roubado por Edison, e passou a vida inteira em guerra com ele — a "Guerra das Correntes". Tesla defendia a corrente alternada; Edison, a contínua. Tesla ganhou a batalha técnica. Edison ganhou a batalha do dinheiro. Tesla morreu sozinho e quase esquecido. Elon Musk o ressuscitou ao nomear sua empresa em homenagem a ele.',
+  family:'Nunca se casou. Dizia que a abstinência sexual preservava sua energia criativa. Seu único amor, segundo ele, era um pombo branco que visitava regularmente.',
+  context:'Nasceu em Smiljan, na atual Croácia. Filho de padre ortodoxo sérvio. Estudou engenharia em Graz e Praga.'
+},
+
+{
+  id:'curie', name:'Marie Curie', role:'A Única Pessoa a Ganhar Nobel em Duas Ciências',
+  era:'França/Polônia — Século XIX-XX', born:'1867', died:'1934', age:66,
+  country:'Polônia — Varsóvia (trabalhou em Paris)', timeline_year:1867,
+  parents:'Władysław Skłodowski (professor de física e matemática) e Bronisława',
+  death:'Morreu de anemia aplástica causada pela exposição prolongada à radiação. Seus cadernos de laboratório ainda são tão radioativos que são guardados em caixas de chumbo — e quem quiser consultá-los precisa assinar um termo de risco.',
+  tags:['ciencia','moderno'], cats:['ciencia'],
+  wealth:'★★☆☆☆ — Cientista de universidade. Nunca patenteou suas descobertas — acreditava que o conhecimento científico era patrimônio da humanidade.',
+  wisdom:'★★★★★ — Descobriu dois elementos. Criou o conceito de radioatividade. Foi a primeira mulher a ganhar um Nobel — e depois ganhou um segundo.',
+  mainWork:'Pesquisa sobre radioatividade — Prêmio Nobel de Física (1903) e Nobel de Química (1911).',
+  legacy:'Descobriu o polônio e o rádio. Criou os primeiros institutos de pesquisa sobre câncer. Seus trabalhos são a base da física nuclear e da oncologia moderna.',
+  quote:'Não há nada a temer na vida, apenas a ser compreendido.',
+  quote2:'Seja menos curioso sobre as pessoas e mais curioso sobre as ideias.',
+  words:['Radioatividade','Rigor','Perseverança'],
+  summary:'Nasceu na Polônia dominada pela Rússia — mulheres não podiam estudar em universidades polonesas. Foi para Paris aos 24 anos. Estudou com fome, às vezes desmaiando de inanição. Tornou-se a primeira mulher a doutorar-se em física na França. Descobriu a radioatividade junto com o marido Pierre. Após a morte de Pierre num acidente, continuou sozinha — com dois filhos. Foi discriminada pela Academia Francesa de Ciências (nunca aceita como membro) mesmo com dois Nobels.',
+  family:'Casada com Pierre Curie, seu parceiro científico e amor da vida. Dois filhos — Irène, que também ganhou um Nobel de Química em 1935, tornando-as o único par mãe-filha com Nobels.',
+  context:'Nasceu em Varsóvia, Polônia, sob domínio russo. Cresceu numa família de professores. O pai perdeu o emprego e a família entrou em dificuldades financeiras.'
+},
+
+{
+  id:'laotse', name:'Lao Tsé', role:'O Mestre do Caminho — Fundador do Taoísmo',
+  era:'China Antiga — Século VI a.C.', born:'~601 a.C.', died:'~531 a.C.', age:70,
+  country:'China — Estado de Chu (atual Henan)', timeline_year:-601,
+  parents:'Desconhecidos. A tradição diz que nasceu de um raio de luz que entrou pela boca de sua mãe.',
+  death:'Desconhecida. A lenda diz que, cansado da decadência da corte, montou um boi e partiu em direção ao Ocidente. Ao cruzar a fronteira, um guarda pediu que deixasse seu ensinamento por escrito. Ele escreveu o Tao Te Ching e desapareceu. Nunca mais foi visto.',
+  tags:['filosofia','espiritualidade'], cats:['filosofia','espiritualidade'],
+  wealth:'★☆☆☆☆ — Arquivista imperial que abandonou tudo. A riqueza do vazio.',
+  wisdom:'★★★★★ — 5.000 palavras que explicam o universo. O texto mais traduzido depois da Bíblia.',
+  mainWork:'Tao Te Ching — 81 capítulos, ~5.000 caracteres chineses. O livro mais traduzido da história depois da Bíblia.',
+  legacy:'Fundador do Taoísmo. O conceito de Tao (o Caminho), wu wei (não-ação, agir sem forçar), yin-yang. Influenciou Jung, Heidegger e toda a filosofia oriental.',
+  quote:'A jornada de mil milhas começa com um único passo.',
+  quote2:'Quem conhece os outros é sábio. Quem conhece a si mesmo é iluminado.',
+  words:['Tao','Vazio','Fluxo'],
+  summary:'Arquivista da corte real da dinastia Zhou. Viu o declínio da monarquia e decidiu partir. A lenda é mais poderosa que os fatos: um velho sábio montado num boi, deixando para trás 5.000 palavras que responderiam às perguntas fundamentais da existência — e desaparecendo no horizonte. O Tao Te Ching fala de paradoxos: a força da água (mole) que corrói a pedra (dura). A utilidade do vazio (a roda funciona pelo furo central). O poder de não agir.',
+  family:'Quase nada é conhecido sobre sua vida pessoal. A tradição menciona um filho que teria se tornando general.',
+  context:'Viveu no Estado de Chu, na China central. Trabalhou como arquivista real na biblioteca da corte Zhou em Luoyi.'
+},
+
+
+{
+  id:'hawking', name:'Stephen Hawking', role:'A Maior Mente Cosmológica do Século XX',
+  era:'Reino Unido — Século XX-XXI', born:'1942', died:'2018', age:76,
+  country:'Reino Unido — Oxford', timeline_year:1942,
+  parents:'Frank Hawking (biólogo) e Isobel Walker',
+  death:'Morreu tranquilamente em sua casa em Cambridge. 55 anos após o diagnóstico de ELA — uma doença que os médicos disseram que o mataria em 2 anos. Morreu no mesmo dia em que Albert Einstein nasceu — e no dia em que Galileu morreu.',
+  tags:['ciencia','moderno'], cats:['ciencia','moderno'],
+  wealth:'★★★☆☆ — Professor e autor de grande sucesso. Uma Breve História do Tempo vendeu 10 milhões de cópias.',
+  wisdom:'★★★★★ — Viveu 55 anos além do diagnóstico, preso numa cadeira, e ainda assim expandiu nossa compreensão do cosmos.',
+  mainWork:'Uma Breve História do Tempo — o livro de física mais vendido da história. Ficou 237 semanas na lista de bestsellers do Times.',
+  legacy:'Teoria da radiação de Hawking (buracos negros não são totalmente negros). Cosmologia quântica. Provou que a ciência pode ser comunicada para todos.',
+  quote:'Lembre-se de olhar para as estrelas, não para os seus pés.',
+  quote2:'Por mais difícil que seja a vida, sempre há algo que você pode fazer e ter êxito.',
+  words:['Cosmos','Tempo','Determinação'],
+  summary:'Diagnosticado com ELA (esclerose lateral amiotrófica) aos 21 anos. Os médicos deram 2 anos de vida. Viveu mais 55. Perdeu progressivamente o controle do corpo — no final só conseguia mover um músculo da bochecha para comunicar através de um sintetizador de voz. Com esse músculo, escreveu livros, deu palestras, viajou o mundo e casou-se duas vezes. A voz sintética que usava se tornou tão icônica que ele se recusou a atualizá-la quando versões melhores ficaram disponíveis.',
+  family:'Casado duas vezes. Primeiro com Jane Wilde (por 30 anos, três filhos). Depois com sua enfermeira Elaine Mason (por 11 anos). Três filhos do primeiro casamento.',
+  context:'Nasceu em Oxford. Filho de médico pesquisador. Estudou em Oxford e Cambridge, onde passou quase toda a carreira.'
+},
+
+{
+  id:'simone', name:'Simone de Beauvoir', role:'A Pensadora que Redefiniu o Feminino',
+  era:'França — Século XX', born:'1908', died:'1986', age:78,
+  country:'França — Paris', timeline_year:1908,
+  parents:'Georges de Beauvoir (advogado) e Françoise Brasseur',
+  death:'Morreu de edema pulmonar em Paris. Foi enterrada ao lado de Jean-Paul Sartre no Cemitério de Montparnasse — como havia sido inseparável dele em vida.',
+  tags:['filosofia','politica','moderno'], cats:['filosofia','politica','moderno'],
+  wealth:'★★★☆☆ — Professora e escritora de sucesso. Independente financeiramente.',
+  wisdom:'★★★★★ — "Não se nasce mulher, torna-se mulher." A frase mais importante do feminismo moderno.',
+  mainWork:'O Segundo Sexo (1949) — a análise filosófica mais completa da condição feminina. Fundamento do feminismo moderno.',
+  legacy:'Fundadora do feminismo existencialista. Influenciou o movimento feminista de segunda onda dos anos 60-70. Betty Friedan, Gloria Steinem e Judith Butler são seus filhos intelectuais.',
+  quote:'Não se nasce mulher, torna-se mulher.',
+  quote2:'Mude sua vida hoje. Não aposte no futuro, aja agora sem demora.',
+  words:['Existência','Liberdade','Gênero'],
+  summary:'Professora de filosofia que foi a segunda colocada no concurso mais difícil da França — atrás apenas de Sartre. Viveu uma relação aberta e intelectualmente igualitária com Sartre por décadas — recusando o casamento como instituição. Escreveu romances, memórias, filosofia e reportagens. O Segundo Sexo foi censurado pelo Vaticano e devorado por mulheres do mundo inteiro. Viajou pelo mundo, se envolveu com causas políticas e nunca parou de escrever.',
+  family:'Nunca se casou. Relacionamento longo e complexo com Sartre — aberto, com outras pessoas para ambos. Sem filhos por escolha.',
+  context:'Nasceu em Paris numa família burguesa católica que perdeu a fortuna. Estudou na Sorbonne.'
+},
+
+{
+  id:'dostoievski', name:'Fiódor Dostoiévski', role:'O Maior Explorador da Alma Humana',
+  era:'Rússia — Século XIX', born:'1821', died:'1881', age:59,
+  country:'Rússia — Moscou', timeline_year:1821,
+  parents:'Mikhail Dostoiévski (médico militar) e Maria Nechayeva',
+  death:'Morreu de hemorragia pulmonar em São Petersburgo. Três dias antes havia escrito as últimas páginas de Os Irmãos Karamazov. Seu funeral foi um acontecimento nacional.',
+  tags:['filosofia','historia','moderno'], cats:['filosofia','moderno'],
+  wealth:'★☆☆☆☆ — Viveu em dívidas crônicas, em parte por vício em jogo. Escrevia para pagar credores.',
+  wisdom:'★★★★★ — Nietzsche disse que Dostoiévski foi o único psicólogo de quem aprendeu algo. Freud disse o mesmo.',
+  mainWork:'Crime e Castigo e Os Irmãos Karamazov — dois dos maiores romances já escritos.',
+  legacy:'Inventou o romance psicológico moderno. Explorou culpa, livre-arbítrio, Deus e sofrimento com profundidade que ninguém igualou. Influenciou Nietzsche, Freud, Kafka, Camus e Sartre.',
+  quote:'Acima de tudo, não minta para si mesmo. O homem que mente para si mesmo e escuta suas próprias mentiras chega ao ponto em que não consegue distinguir a verdade dentro de si.',
+  quote2:'Amar alguém significa vê-lo como Deus o pretendia.',
+  words:['Culpa','Livre-arbítrio','Alma'],
+  summary:'Condenado à morte por atividade política. No pelotão de fuzilamento, com outros presos, esperou a execução — e na última hora recebeu a notícia de que o Czar havia comutado a pena para trabalhos forçados na Sibéria. Quatro anos de prisão. Vício em jogo que o destruiu financeiramente. Epilepsia. Viuvez. Escreveu Crime e Castigo, O Idiota, Os Demônios e Os Irmãos Karamazov — obras que exploram o que há de mais sombrio e de mais nobre na alma humana.',
+  family:'Casado duas vezes. O segundo casamento com Anna Snitkina — sua estenógrafa, 25 anos mais jovem — foi estável e feliz. Quatro filhos, dois morreram na infância.',
+  context:'Nasceu em Moscou, filho de médico militar. Cresceu num ambiente severo. O pai foi assassinado pelos próprios servos quando Dostoiévski tinha 18 anos — evento traumático que moldou toda sua obra.'
+},
+
+{
+  id:'maome', name:'Maomé', role:'O Profeta que Fundou o Islã',
+  era:'Arábia — Século VI-VII', born:'570', died:'632', age:62,
+  country:'Arábia — Meca (atual Arábia Saudita)', timeline_year:570,
+  parents:'Abdullah ibn Abd al-Muttalib (morreu antes do nascimento do filho) e Aminah bint Wahb (morreu quando Maomé tinha 6 anos)',
+  death:'Morreu de febre em Medina, nos braços de sua esposa favorita Aisha. Suas últimas palavras foram uma oração. Não deixou herdeiro masculino claro — o que causou o cisma sunita-xiita que dura 1.400 anos.',
+  tags:['espiritualidade','politica','historia'], cats:['espiritualidade','politica'],
+  wealth:'★★★☆☆ — Começou como comerciante, depois liderou uma comunidade. No final, controlava toda a Arábia.',
+  wisdom:'★★★★★ — 1,8 bilhão de seguidores. A segunda maior religião do mundo. Transformou completamente o Oriente Médio, Norte da África e Ásia Central.',
+  mainWork:'O Alcorão — revelação divina recebida ao longo de 23 anos, compilada após sua morte. O texto mais memorizado da história humana.',
+  legacy:'Fundador do Islã. Unificou as tribos árabes. O Islã se tornou um dos maiores impérios da história — e 1,8 bilhão de pessoas seguem seus ensinamentos hoje.',
+  quote:'Procure o conhecimento desde o berço até o túmulo.',
+  quote2:'O poderoso não é aquele que derruba os outros. O poderoso é aquele que controla a si mesmo na hora da raiva.',
+  words:['Submissão','Revelação','Unidade'],
+  summary:'Órfão criado pelo avô e depois pelo tio. Tornou-se comerciante respeitado, casou-se com uma viúva rica (Khadija, 15 anos mais velha) que se tornou sua primeira seguidora. Aos 40 anos, numa caverna no Monte Hira, recebeu a primeira revelação do anjo Gabriel. Durante 23 anos recebeu as revelações que compõem o Alcorão. Foi expulso de Meca, exilou-se em Medina, voltou como conquistador, unificou a Arábia antes de morrer.',
+  family:'Casado com Khadija por 25 anos — enquanto ela viveu, não se casou com mais ninguém. Após sua morte, casou-se com várias mulheres (prática comum na Arábia da época, muitas vezes por alianças políticas). Aisha, filha de Abu Bakr, era sua favorita. Teve filhos e filhas, mas apenas Fátima sobreviveu.',
+  context:'Nasceu em Meca, numa família nobre mas empobrecida da tribo Quraysh. Orfão desde cedo. Criado pelo avô Abd al-Muttalib e depois pelo tio Abu Talib.'
+},
+
+];
+
+// ============================================================
+// RENDER FUNCTIONS
+// ============================================================
+let currentFilter = 'all';
+let currentSearch = '';
+
+function renderGrid() {
+  const grid = document.getElementById('thinkers-grid');
+  let list = thinkers;
+  if (currentFilter !== 'all') list = list.filter(t => t.cats.includes(currentFilter));
+  if (currentSearch) {
+    const q = currentSearch.toLowerCase();
+    list = list.filter(t =>
+      t.name.toLowerCase().includes(q) ||
+      t.era.toLowerCase().includes(q) ||
+      t.role.toLowerCase().includes(q) ||
+      t.tags.some(tag => tag.toLowerCase().includes(q)) ||
+      t.country.toLowerCase().includes(q)
+    );
+  }
+  if (list.length === 0) {
+    grid.innerHTML = '<div class="no-results">Nenhum pensador encontrado para essa busca.</div>';
+    return;
+  }
+  grid.innerHTML = list.map(t => `
+    <div class="thinker-card" onclick="openModal('${t.id}')">
+      <div class="card-era">${t.era}</div>
+      <div class="card-name">${t.name}</div>
+      <div class="card-role">${t.role}</div>
+      <div class="card-tags">${t.tags.slice(0,3).map(tag => `<span class="card-tag">${tag}</span>`).join('')}</div>
+      <div class="card-quote">"${t.quote}"</div>
+      <div class="card-footer">
+        <span class="card-dates">${t.born} → ${t.died}</span>
+        <button class="card-btn">Ver Perfil →</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterCards(cat, btn) {
+  currentFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderGrid();
+}
+
+function onSearch() {
+  currentSearch = document.getElementById('search-input').value;
+  renderGrid();
+}
+
+function renderTimeline() {
+  const sorted = [...thinkers].sort((a,b) => a.timeline_year - b.timeline_year);
+  document.getElementById('timeline-wrap').innerHTML = sorted.map(t => `
+    <div class="timeline-item" onclick="openModal('${t.id}')">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">${t.born} · ${t.era}</div>
+      <div class="timeline-name">${t.name}</div>
+      <div class="timeline-sub">${t.role}</div>
+      <div class="timeline-card">
+        <div class="timeline-quote">"${t.quote}"</div>
+        <div class="timeline-meta">
+          <div class="timeline-meta-item"><strong>Morreu com:</strong> ${t.age} anos</div>
+          <div class="timeline-meta-item"><strong>País:</strong> ${t.country.split('—')[0].trim()}</div>
+          <div class="timeline-meta-item"><strong>Riqueza:</strong> ${t.wealth.split('—')[0].trim()}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderCompare() {
+  const opts = [...thinkers].sort((a,b)=>a.name.localeCompare(b.name))
+    .map(t => `<option value="${t.id}">${t.name} — ${t.era}</option>`).join('');
+  document.getElementById('compare-a').innerHTML = '<option value="">— Selecione o primeiro —</option>' + opts;
+  document.getElementById('compare-b').innerHTML = '<option value="">— Selecione o segundo —</option>' + opts;
+}
+
+function runCompare() {
+  const a = thinkers.find(t => t.id === document.getElementById('compare-a').value);
+  const b = thinkers.find(t => t.id === document.getElementById('compare-b').value);
+  if (!a || !b || a.id === b.id) { alert('Selecione dois pensadores diferentes.'); return; }
+  const rows = [
+    ['Período', t => t.era],
+    ['Nascimento → Morte', t => `${t.born} → ${t.died} (${t.age} anos)`],
+    ['País de Origem', t => t.country],
+    ['Pais', t => t.parents],
+    ['Riqueza', t => t.wealth],
+    ['Sabedoria', t => t.wisdom],
+    ['Obra Principal', t => t.mainWork],
+    ['Frase Legado', t => `"${t.quote}"`],
+    ['3 Palavras', t => t.words.join(' · ')],
+    ['Como Morreu', t => t.death],
+    ['Legado', t => t.legacy],
+  ];
+  const col = (t) => `
+    <div class="compare-col">
+      <div class="compare-col-name">${t.name}</div>
+      <div class="compare-col-era">${t.era}</div>
+      ${rows.map(([label, fn]) => `
+        <div class="compare-row">
+          <div class="compare-row-label">${label}</div>
+          <div class="compare-row-val">${fn(t)}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+  const grid = document.getElementById('compare-grid');
+  grid.innerHTML = col(a) + col(b);
+  grid.classList.add('active');
+  grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function openModal(id) {
+  const t = thinkers.find(x => x.id === id);
+  if (!t) return;
+  document.getElementById('modal-content').innerHTML = `
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeModalBtn()">✕</button>
+      <div class="modal-era">${t.era} · ${t.country}</div>
+      <div class="modal-name">${t.name}</div>
+      <div class="modal-role">${t.role}</div>
+      <div class="modal-tags">${t.tags.map(tag => `<span class="modal-tag">${tag}</span>`).join('')}</div>
+      <div class="modal-vitals">
+        <div class="modal-vital"><span class="modal-vital-val">${t.born}</span><span class="modal-vital-key">Nascimento</span></div>
+        <div class="modal-vital"><span class="modal-vital-val">${t.died}</span><span class="modal-vital-key">Morte</span></div>
+        <div class="modal-vital"><span class="modal-vital-val">${t.age}</span><span class="modal-vital-key">Idade</span></div>
+        <div class="modal-vital"><span class="modal-vital-val">${t.wealth.split('—')[0].trim()}</span><span class="modal-vital-key">Riqueza</span></div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <div class="modal-section-title">Quem Foi</div>
+        <div class="modal-text">${t.summary}</div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">Frases que Ficaram</div>
+        <div class="modal-quote-box"><div class="modal-quote-text">"${t.quote}"</div><div class="modal-quote-attr">— ${t.name}</div></div>
+        <div class="modal-quote-box"><div class="modal-quote-text">"${t.quote2}"</div><div class="modal-quote-attr">— ${t.name}</div></div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">As 3 Palavras</div>
+        <div class="modal-words">${t.words.map(w => `<span class="modal-word">${w}</span>`).join('')}</div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-two-col">
+          <div class="modal-info-box"><div class="modal-info-label">Obra Principal</div><div class="modal-info-val">${t.mainWork}</div></div>
+          <div class="modal-info-box"><div class="modal-info-label">Sabedoria</div><div class="modal-info-val">${t.wisdom}</div></div>
+          <div class="modal-info-box"><div class="modal-info-label">Família</div><div class="modal-info-val">${t.family}</div></div>
+          <div class="modal-info-box"><div class="modal-info-label">Origem e Contexto</div><div class="modal-info-val">${t.context}</div></div>
+          <div class="modal-info-box"><div class="modal-info-label">Pais</div><div class="modal-info-val">${t.parents}</div></div>
+          <div class="modal-info-box"><div class="modal-info-label">Riqueza</div><div class="modal-info-val">${t.wealth}</div></div>
+        </div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">Como Morreu</div>
+        <div class="modal-text">${t.death}</div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">Legado</div>
+        <div class="modal-text">${t.legacy}</div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <span class="modal-footer-quote">"${t.quote}"</span>
+      <button class="modal-nav-btn" onclick="closeModalBtn()">← Voltar</button>
+    </div>
+  `;
+  document.getElementById('modal-overlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) { if (e.target === document.getElementById('modal-overlay')) closeModalBtn(); }
+function closeModalBtn() { document.getElementById('modal-overlay').classList.remove('active'); document.body.style.overflow = ''; }
+
+function showView(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.header-nav a').forEach(a => a.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  document.getElementById('nav-' + name).classList.add('active');
+}
+
+// INIT
+document.getElementById('count-total').textContent = thinkers.length;
+renderGrid();
+renderTimeline();
+renderCompare();
+</script>
+</body>
+</html>
