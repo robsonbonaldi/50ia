@@ -166,6 +166,24 @@ body { background:var(--offwhite); color:var(--text-main); font-family:Garamond,
 .thinker-card:hover .card-portrait { opacity:0.22; }
 .card-inner { position:relative; z-index:1; }
 
+/* ── TIMELINE PORTRAIT ── */
+.timeline-avatar {
+  width:52px; height:52px;
+  border-radius:50%;
+  object-fit:cover; object-position:center top;
+  filter:grayscale(80%) sepia(15%);
+  border:2px solid var(--gold);
+  flex-shrink:0;
+  margin-right:14px;
+  background:var(--parchment);
+}
+.timeline-header {
+  display:flex;
+  align-items:center;
+  margin-bottom:6px;
+}
+.timeline-header-text { flex:1; }
+
 
 ::-webkit-scrollbar-track { background:var(--cream); }
 ::-webkit-scrollbar-thumb { background:var(--gold-muted); border-radius:3px; }
@@ -1415,8 +1433,13 @@ function renderTimeline() {
     <div class="timeline-item" onclick="openModal('${t.id}')">
       <div class="timeline-dot"></div>
       <div class="timeline-year">${t.born} · ${t.era}</div>
-      <div class="timeline-name">${t.name}</div>
-      <div class="timeline-sub">${t.role}</div>
+      <div class="timeline-header">
+        ${portraits[t.id] ? `<img class="timeline-avatar" src="${portraits[t.id]}" alt="${t.name}" onerror="this.style.display='none'">` : ''}
+        <div class="timeline-header-text">
+          <div class="timeline-name">${t.name}</div>
+          <div class="timeline-sub">${t.role}</div>
+        </div>
+      </div>
       <div class="timeline-card">
         <div class="timeline-quote">"${t.quote}"</div>
         <div class="timeline-meta">
